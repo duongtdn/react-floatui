@@ -100,7 +100,7 @@ describe('useModalInstance', () => {
     render(<ComponentOutsideModal />);
 
     expect(screen.getByTestId('error')).toHaveTextContent(
-      'useUIKitContext must be used within a UIKitProvider'
+      'useModalContext must be used within a ModalProvider'
     );
   });
 

@@ -1,6 +1,6 @@
 import { useCallback, useMemo } from 'react';
-import { useUIKitContext } from './Provider';
-import { ModalRegistration, ModalAPI } from './types';
+import { useModalContext } from './modals';
+import { ModalRegistration, ModalAPI, ModalOptions } from './modals/types';
 
 /**
  * Hook for registering and opening modals
@@ -8,7 +8,7 @@ import { ModalRegistration, ModalAPI } from './types';
  * @returns Modal API with open function
  */
 export function useModal(registrations: ModalRegistration[]): ModalAPI {
-  const { openModal } = useUIKitContext();
+  const { openModal } = useModalContext();
 
   // Create a lookup map for registered modals
   const modalMap = useMemo(() => {
@@ -28,10 +28,10 @@ export function useModal(registrations: ModalRegistration[]): ModalAPI {
     return map;
   }, [registrations]);
 
-  const open = useCallback(<TResult = unknown, TParams = Record<string, unknown>>(
+  const open = useCallback(<TResult = unknown, TParams = any>(
     name: string,
     params?: TParams,
-    options?: Record<string, unknown>
+    options?: ModalOptions
   ): Promise<TResult> => {
     const component = modalMap.get(name);
     if (!component) {

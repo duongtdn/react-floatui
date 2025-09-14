@@ -1,10 +1,11 @@
 import React from 'react';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
-import { UIKitProvider, useUIKitContext } from '../Provider';
+import { UIKitProvider } from '../Provider';
+import { useModalContext } from '../modals';
 
 // Test component that uses the context
 function TestComponent() {
-  const { modals, openModal, closeModal } = useUIKitContext();
+  const { modals, openModal, closeModal } = useModalContext();
 
   const handleOpenModal = () => {
     openModal('test', () => React.createElement('div', null, 'Test Modal'), { message: 'Hello' });
@@ -27,7 +28,7 @@ function TestComponent() {
 // Test component outside provider
 function TestComponentOutsideProvider() {
   try {
-    useUIKitContext();
+    useModalContext();
     return <div>Context available</div>;
   } catch (error) {
     return <div data-testid="error">{(error as Error).message}</div>;
@@ -46,11 +47,11 @@ describe('UIKitProvider', () => {
     expect(screen.getByText('Open Modal')).toBeInTheDocument();
   });
 
-  it('throws error when useUIKitContext is used outside provider', () => {
+  it('throws error when useModalContext is used outside provider', () => {
     render(<TestComponentOutsideProvider />);
 
     expect(screen.getByTestId('error')).toHaveTextContent(
-      'useUIKitContext must be used within a UIKitProvider'
+      'useModalContext must be used within a ModalProvider'
     );
   });
 

@@ -1,6 +1,32 @@
 import { ComponentType } from 'react';
 
 /**
+ * Overlay configuration for modals
+ */
+export interface ModalOverlayConfig {
+  /** Background color of the overlay */
+  color?: string;
+  /** Opacity of the overlay (0-1) */
+  opacity?: number;
+}
+
+/**
+ * Configuration options for modal behavior and appearance
+ */
+export interface ModalOptions {
+  /** Blur effect for background content in pixels */
+  blurBackground?: number;
+  /** Overlay configuration - false to disable, true for default, or custom config */
+  overlay?: boolean | ModalOverlayConfig;
+  /** Prevent body scroll when modal is open */
+  preventScroll?: boolean;
+  /** Close modal when clicking outside the modal content */
+  closeOnClickOutside?: boolean;
+  /** Close modal when pressing ESC key (default: true) */
+  closeOnEsc?: boolean;
+}
+
+/**
  * Configuration for registering a modal component
  */
 export interface ModalRegistration<T = any> {
@@ -22,8 +48,8 @@ export interface ModalInstance<T = any> {
   component: ComponentType<T>;
   /** Props passed to the modal component */
   params: T;
-  /** Modal configuration options */
-  options: Record<string, unknown>;
+  /** Modal configuration options (merged with defaults) */
+  options: Required<ModalOptions>;
   /** Promise handlers for modal resolution */
   promise: {
     resolve: (value?: unknown) => void;
@@ -46,17 +72,17 @@ export interface ModalHandle<T = unknown> {
  */
 export interface ModalAPI {
   /** Open a registered modal and return a promise that resolves when the modal is closed */
-  open: <TResult = unknown, TParams = Record<string, unknown>>(
+  open: <TResult = unknown, TParams = any>(
     name: string,
     params?: TParams,
-    options?: Record<string, unknown>
+    options?: ModalOptions
   ) => Promise<TResult>;
 }
 
 /**
- * Context value provided by UIKitProvider
+ * Context value for modal management
  */
-export interface UIKitContextValue {
+export interface ModalContextValue {
   /** Array of currently active modal instances */
   modals: ModalInstance[];
   /** Function to open a new modal */
@@ -64,7 +90,7 @@ export interface UIKitContextValue {
     name: string,
     component: ComponentType<T>,
     params?: T,
-    options?: Record<string, unknown>
+    options?: ModalOptions
   ) => Promise<unknown>;
   /** Function to close a modal */
   closeModal: (id: string, result?: unknown, isRejection?: boolean) => void;

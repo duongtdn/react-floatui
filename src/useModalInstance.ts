@@ -1,6 +1,6 @@
 import { useContext, useMemo, createContext } from 'react';
-import { useUIKitContext } from './Provider';
-import { ModalHandle } from './types';
+import { useModalContext } from './modals';
+import { ModalHandle } from './modals/types';
 
 /**
  * Context for modal instance communication
@@ -15,7 +15,7 @@ export const ModalInstanceContext = createContext<string | null>(null);
  */
 export function useModalInstance<T = unknown>(): ModalHandle<T> {
   const modalId = useContext(ModalInstanceContext);
-  const { closeModal } = useUIKitContext();
+  const { closeModal } = useModalContext();
 
   if (!modalId) {
     throw new Error('useModalInstance must be used within a modal component');

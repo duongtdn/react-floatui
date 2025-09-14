@@ -1,0 +1,86 @@
+import React, { createContext, useContext, useState, useCallback, ReactNode } from 'react';
+import { ComponentType } from 'react';
+import { ModalInstance, ModalOptions, ModalContextValue } from './types';
+import { mergeModalOptions, generateModalId } from './modalUtils';
+import { ModalContainer } from './ModalContainer';
+
+/**
+ * Context for modal management
+ */
+const ModalContext = createContext<ModalContextValue | null>(null);
+
+/**
+ * Props for ModalProvider component
+ */
+interface ModalProviderProps {
+  children: ReactNode;
+}
+
+/**
+ * Modal provider component that manages modal state and rendering
+ */
+export function ModalProvider({ children }: ModalProviderProps) {
+  const [modals, setModals] = useState<ModalInstance[]>([]);
+
+  const openModal = useCallback(
+    <T = any>(
+      name: string,
+      component: ComponentType<T>,
+      params?: T,
+      options?: ModalOptions
+    ): Promise<unknown> => {
+      return new Promise((resolve, reject) => {
+        const modalInstance: ModalInstance<T> = {
+          id: generateModalId(),
+          name,
+          component,
+          params: params || ({} as T),
+          options: mergeModalOptions(options),
+          promise: { resolve, reject },
+        };
+
+        setModals(prev => [...prev, modalInstance]);
+      });
+    },
+    []
+  );
+
+  const closeModal = useCallback((id: string, result?: unknown, isRejection = false) => {
+    setModals(prev => {
+      const modal = prev.find(m => m.id === id);
+      if (modal) {
+        if (isRejection) {
+          modal.promise.reject(result);
+        } else {
+          modal.promise.resolve(result);
+        }
+      }
+      return prev.filter(m => m.id !== id);
+    });
+  }, []);
+
+  const contextValue: ModalContextValue = {
+    modals,
+    openModal,
+    closeModal
+  };
+
+  return (
+    <ModalContext.Provider value={contextValue}>
+      {children}
+      <ModalContainer modals={modals} onClose={closeModal} />
+    </ModalContext.Provider>
+  );
+}
+
+/**
+ * Hook to access modal context
+ * @throws Error if used outside ModalProvider
+ */
+export function useModalContext(): ModalContextValue {
+  const context = useContext(ModalContext);
+  if (!context) {
+    throw new Error('useModalContext must be used within a ModalProvider');
+  }
+  return context;
+}
