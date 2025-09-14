@@ -6,7 +6,7 @@ module.exports = {
     '^@/(.*)$': '<rootDir>/src/$1',
   },
   testMatch: [
-    '<rootDir>/src/**/__tests__/**/*.(ts|tsx)',
+    '<rootDir>/src/**/__tests__/**/*.(test|spec|ut).(ts|tsx)',
     '<rootDir>/src/**/*.(test|spec).(ts|tsx)'
   ],
   collectCoverageFrom: [

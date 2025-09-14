@@ -1,2 +1,6 @@
 // React UIKit - Main Entry Point
-// Components will be added here as the library grows
+export { UIKit } from './UIKit';
+export { useModal } from './useModal';
+export { useModalInstance } from './useModalInstance';
+export { ModalErrorBoundary } from './ErrorBoundary';
+export type { ModalRegistration, ModalHandle, ModalAPI } from './types';
