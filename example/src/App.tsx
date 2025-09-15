@@ -454,6 +454,97 @@ function AppContent() {
     }
   };
 
+  // Animation demos
+  const handleFadeAnimation = async () => {
+    try {
+      const result = await modal.open('feature',
+        { feature: 'Fade Animation (300ms)' },
+        {
+          animation: { type: 'fade', duration: 300 },
+          closeOnEsc: true
+        }
+      );
+      setResult(`Fade animation demo: ${result}`);
+    } catch (error) {
+      setResult(`Fade animation demo cancelled: ${error}`);
+    }
+  };
+
+  const handleFloatUpAnimation = async () => {
+    try {
+      const result = await modal.open('feature',
+        { feature: 'Float Up Animation (400ms)' },
+        {
+          animation: { type: 'float', direction: 'up', duration: 400 },
+          closeOnEsc: true
+        }
+      );
+      setResult(`Float up animation demo: ${result}`);
+    } catch (error) {
+      setResult(`Float up animation demo cancelled: ${error}`);
+    }
+  };
+
+  const handleFloatDownAnimation = async () => {
+    try {
+      const result = await modal.open('feature',
+        { feature: 'Float Down Animation (350ms)' },
+        {
+          animation: { type: 'float', direction: 'down', duration: 300 },
+          closeOnEsc: true
+        }
+      );
+      setResult(`Float down animation demo: ${result}`);
+    } catch (error) {
+      setResult(`Float down animation demo cancelled: ${error}`);
+    }
+  };
+
+  const handleScaleAnimation = async () => {
+    try {
+      const result = await modal.open('feature',
+        { feature: 'Scale Animation (250ms)' },
+        {
+          animation: { type: 'scale', duration: 250 },
+          closeOnEsc: true
+        }
+      );
+      setResult(`Scale animation demo: ${result}`);
+    } catch (error) {
+      setResult(`Scale animation demo cancelled: ${error}`);
+    }
+  };
+
+  const handleFastAnimation = async () => {
+    try {
+      const result = await modal.open('feature',
+        { feature: 'Fast Fade Animation (100ms)' },
+        {
+          animation: { type: 'fade', duration: 100 },
+          closeOnEsc: true
+        }
+      );
+      setResult(`Fast animation demo: ${result}`);
+    } catch (error) {
+      setResult(`Fast animation demo cancelled: ${error}`);
+    }
+  };
+
+  const handleSlowAnimation = async () => {
+    try {
+      const result = await modal.open('feature',
+        { feature: 'Slow Scale Animation (800ms)' },
+        {
+          animation: { type: 'scale', duration: 800 },
+          closeOnEsc: true
+        }
+      );
+      setResult(`Slow animation demo: ${result}`);
+    } catch (error) {
+      setResult(`Slow animation demo cancelled: ${error}`);
+    }
+  };
+
   const handleEscEnabledDemo = async () => {
     try {
       const result = await modal.open('feature',
@@ -729,6 +820,107 @@ function AppContent() {
           </div>
         </div>
 
+        {/* Animation Tests */}
+        <div style={{ marginBottom: '2rem' }}>
+          <h3 style={{ color: '#333', marginBottom: '1rem' }}>🎬 Animation Demo</h3>
+          <div style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
+            gap: '1rem'
+          }}>
+            <button
+              onClick={handleFadeAnimation}
+              style={{
+                padding: '1rem',
+                border: 'none',
+                backgroundColor: '#007bff',
+                color: 'white',
+                borderRadius: '6px',
+                cursor: 'pointer',
+                fontSize: '0.9rem',
+                fontWeight: 'bold'
+              }}
+            >
+              🌫️ Fade Animation
+            </button>
+            <button
+              onClick={handleFloatUpAnimation}
+              style={{
+                padding: '1rem',
+                border: 'none',
+                backgroundColor: '#28a745',
+                color: 'white',
+                borderRadius: '6px',
+                cursor: 'pointer',
+                fontSize: '0.9rem',
+                fontWeight: 'bold'
+              }}
+            >
+              ⬆️ Float Up Animation
+            </button>
+            <button
+              onClick={handleFloatDownAnimation}
+              style={{
+                padding: '1rem',
+                border: 'none',
+                backgroundColor: '#ffc107',
+                color: 'black',
+                borderRadius: '6px',
+                cursor: 'pointer',
+                fontSize: '0.9rem',
+                fontWeight: 'bold'
+              }}
+            >
+              ⬇️ Float Down Animation
+            </button>
+            <button
+              onClick={handleScaleAnimation}
+              style={{
+                padding: '1rem',
+                border: 'none',
+                backgroundColor: '#dc3545',
+                color: 'white',
+                borderRadius: '6px',
+                cursor: 'pointer',
+                fontSize: '0.9rem',
+                fontWeight: 'bold'
+              }}
+            >
+              🔍 Scale Animation
+            </button>
+            <button
+              onClick={handleFastAnimation}
+              style={{
+                padding: '1rem',
+                border: 'none',
+                backgroundColor: '#17a2b8',
+                color: 'white',
+                borderRadius: '6px',
+                cursor: 'pointer',
+                fontSize: '0.9rem',
+                fontWeight: 'bold'
+              }}
+            >
+              ⚡ Fast Animation (100ms)
+            </button>
+            <button
+              onClick={handleSlowAnimation}
+              style={{
+                padding: '1rem',
+                border: 'none',
+                backgroundColor: '#6f42c1',
+                color: 'white',
+                borderRadius: '6px',
+                cursor: 'pointer',
+                fontSize: '0.9rem',
+                fontWeight: 'bold'
+              }}
+            >
+              🐌 Slow Animation (800ms)
+            </button>
+          </div>
+        </div>
+
         {result && (
           <div style={{
             padding: '1rem',
@@ -755,7 +947,7 @@ function AppContent() {
           textAlign: 'left'
         }}>
           <h3 style={{ margin: '0 0 0.5rem 0', color: '#333' }}>Features Demonstrated:</h3>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '1rem' }}>
             <ul style={{ margin: 0, paddingLeft: '1.5rem', color: '#666' }}>
               <li>Promise-based modal API</li>
               <li>Modal registration with useModal</li>
@@ -770,6 +962,14 @@ function AppContent() {
               <li><strong>preventScroll</strong>: Body scroll control (default: true)</li>
               <li><strong>closeOnEsc</strong>: ESC key behavior (default: false)</li>
               <li><strong>closeOnClickOutside</strong>: Outside click behavior (default: false)</li>
+            </ul>
+            <ul style={{ margin: 0, paddingLeft: '1.5rem', color: '#666' }}>
+              <li><strong>animation</strong>: Entrance/exit animations</li>
+              <li><strong>fade</strong>: Simple opacity animation</li>
+              <li><strong>float</strong>: Up/down slide animation</li>
+              <li><strong>scale</strong>: Zoom in/out animation</li>
+              <li><strong>duration</strong>: Configurable animation timing</li>
+              <li><strong>extensible</strong>: Easy to add new animations</li>
             </ul>
           </div>
         </div>

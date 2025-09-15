@@ -1,6 +1,15 @@
-import React, { useCallback, useEffect, memo } from 'react';
+import React, { useCallback, useEffect, useState, memo } from 'react';
 import { ModalInstance } from './types';
-import { createModalOverlayStyles, applyBlurBackground, removeBlurBackground, preventBodyScroll, restoreBodyScroll } from './modalUtils';
+import {
+  createModalOverlayStyles,
+  applyBlurBackground,
+  removeBlurBackground,
+  preventBodyScroll,
+  restoreBodyScroll,
+  ensureAnimationKeyframes,
+  createAnimationStyles,
+  mergeAnimationConfig
+} from './modalUtils';
 import { ModalInstanceContext } from '../useModalInstance';
 import { ModalErrorBoundary } from '../ErrorBoundary';
 
@@ -15,28 +24,57 @@ interface ModalOverlayProps {
 
 export const ModalOverlay = memo<ModalOverlayProps>(({ modal, stackIndex, onClose }) => {
   const Component = modal.component;
+  const [animationState, setAnimationState] = useState<'entering' | 'visible' | 'exiting'>('entering');
+
+  const animationConfig = mergeAnimationConfig(modal.options.animation);
+
+  // Ensure animation keyframes are injected
+  useEffect(() => {
+    ensureAnimationKeyframes(animationConfig);
+  }, [animationConfig]);
+
+  // Handle entrance animation
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setAnimationState('visible');
+    }, animationConfig.duration);
+
+    return () => clearTimeout(timer);
+  }, [animationConfig.duration]);
+
+  // Handle modal close with exit animation for external triggers only
+  const handleExternalClose = useCallback((result?: unknown, isRejection = false) => {
+    if (animationState === 'exiting') return; // Prevent multiple triggers
+
+    setAnimationState('exiting');
+
+    // Wait for exit animation to complete before actually closing
+    setTimeout(() => {
+      onClose(modal.id, result, isRejection);
+    }, animationConfig.duration);
+  }, [modal.id, onClose, animationConfig.duration, animationState]);
 
   // Handle ESC key press
   useEffect(() => {
-    if (!modal.options.closeOnEsc) return;
+    if (!modal.options.closeOnEsc || animationState === 'exiting') return;
 
     const handleEscKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
-        onClose(modal.id, undefined, true);
+        handleExternalClose(undefined, true);
       }
     };
 
     document.addEventListener('keydown', handleEscKey);
     return () => document.removeEventListener('keydown', handleEscKey);
-  }, [modal.id, modal.options.closeOnEsc, onClose]);
+  }, [modal.options.closeOnEsc, handleExternalClose, animationState]);
 
   // Handle click outside - only when overlay is enabled
   const handleOverlayClick = useCallback((event: React.MouseEvent) => {
-    if (!modal.options.closeOnClickOutside || modal.options.overlay === false) return;
+    if (!modal.options.closeOnClickOutside || modal.options.overlay === false || animationState === 'exiting') return;
     if (event.target === event.currentTarget) {
-      onClose(modal.id, undefined, true);
+      handleExternalClose(undefined, true);
     }
-  }, [modal.id, modal.options.closeOnClickOutside, modal.options.overlay, onClose]);
+  }, [modal.options.closeOnClickOutside, modal.options.overlay, handleExternalClose, animationState]);
 
   // Apply/remove blur and scroll prevention effects
   useEffect(() => {
@@ -72,7 +110,10 @@ export const ModalOverlay = memo<ModalOverlayProps>(({ modal, stackIndex, onClos
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            style={modal.options.overlay === false ? { pointerEvents: 'auto' } : undefined}
+            style={{
+              ...(modal.options.overlay === false ? { pointerEvents: 'auto' } : undefined),
+              ...createAnimationStyles(animationConfig, animationState),
+            }}
           >
             <Component {...modal.params} />
           </div>

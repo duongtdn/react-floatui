@@ -1,6 +1,52 @@
 import { ComponentType } from 'react';
 
 /**
+ * Available animation types for modal entrance/exit
+ */
+export type AnimationType = 'fade' | 'float' | 'scale';
+
+/**
+ * Direction for float animation
+ */
+export type FloatDirection = 'up' | 'down';
+
+/**
+ * Common animation configuration options
+ */
+export interface BaseAnimationConfig {
+  /** Animation duration in milliseconds */
+  duration?: number;
+}
+
+/**
+ * Configuration for fade animation
+ */
+export interface FadeAnimationConfig extends BaseAnimationConfig {
+  type: 'fade';
+}
+
+/**
+ * Configuration for float animation
+ */
+export interface FloatAnimationConfig extends BaseAnimationConfig {
+  type: 'float';
+  /** Direction of float movement */
+  direction?: FloatDirection;
+}
+
+/**
+ * Configuration for scale animation
+ */
+export interface ScaleAnimationConfig extends BaseAnimationConfig {
+  type: 'scale';
+}
+
+/**
+ * Union type for all animation configurations
+ */
+export type AnimationConfig = FadeAnimationConfig | FloatAnimationConfig | ScaleAnimationConfig;
+
+/**
  * Overlay configuration for modals
  */
 export interface ModalOverlayConfig {
@@ -24,6 +70,8 @@ export interface ModalOptions {
   closeOnClickOutside?: boolean;
   /** Close modal when pressing ESC key (default: true) */
   closeOnEsc?: boolean;
+  /** Animation configuration for entrance/exit animations */
+  animation?: AnimationConfig;
 }
 
 /**

@@ -1,4 +1,4 @@
-import { ModalOptions, ModalOverlayConfig } from './types';
+import { ModalOptions, ModalOverlayConfig, AnimationConfig } from './types';
 
 /**
  * Generates a unique identifier for modal instances
@@ -31,6 +31,19 @@ export const DEFAULT_OVERLAY_OPACITY = 0.5;
 export const DEFAULT_OVERLAY_COLOR = '0, 0, 0';
 
 /**
+ * Default animation duration in milliseconds
+ */
+export const DEFAULT_ANIMATION_DURATION = 200;
+
+/**
+ * Default animation configuration
+ */
+export const DEFAULT_ANIMATION_CONFIG: AnimationConfig = {
+  type: 'fade',
+  duration: DEFAULT_ANIMATION_DURATION,
+} as const;
+
+/**
  * Default modal options
  */
 export const DEFAULT_MODAL_OPTIONS: Required<ModalOptions> = {
@@ -39,6 +52,7 @@ export const DEFAULT_MODAL_OPTIONS: Required<ModalOptions> = {
   preventScroll: true,
   closeOnClickOutside: false,
   closeOnEsc: false,
+  animation: DEFAULT_ANIMATION_CONFIG,
 } as const;
 
 /**
@@ -164,4 +178,170 @@ export function restoreBodyScroll(): void {
   if (scrollY) {
     window.scrollTo(0, scrollY);
   }
+}
+
+/**
+ * Merges animation configuration with defaults
+ */
+export function mergeAnimationConfig(config?: AnimationConfig): AnimationConfig {
+  if (!config) {
+    return DEFAULT_ANIMATION_CONFIG;
+  }
+
+  const defaults = {
+    duration: DEFAULT_ANIMATION_DURATION,
+    ...(config.type === 'float' ? { direction: 'up' as const } : {}),
+  };
+
+  return { ...defaults, ...config };
+}
+
+/**
+ * Generates keyframes for fade animation
+ */
+function createFadeKeyframes(): string {
+  return `
+    @keyframes modalFadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+    @keyframes modalFadeOut {
+      from {
+        opacity: 1;
+      }
+      to {
+        opacity: 0;
+      }
+    }
+  `;
+}
+
+/**
+ * Generates keyframes for float animation
+ */
+function createFloatKeyframes(direction: 'up' | 'down'): string {
+  // When direction is 'up', element starts from below (positive translateY) and moves up
+  // When direction is 'down', element starts from above (negative translateY) and moves down
+  const translateValue = direction === 'up' ? '20px' : '-20px';
+  const animationSuffix = direction === 'up' ? 'Up' : 'Down';
+  
+  return `
+    @keyframes modalFloat${animationSuffix}In {
+      from {
+        opacity: 0;
+        transform: translateY(${translateValue});
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    @keyframes modalFloat${animationSuffix}Out {
+      from {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      to {
+        opacity: 0;
+        transform: translateY(${translateValue});
+      }
+    }
+  `;
+}/**
+ * Generates keyframes for scale animation
+ */
+function createScaleKeyframes(): string {
+  return `
+    @keyframes modalScaleIn {
+      from {
+        opacity: 0;
+        transform: scale(0.9);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+    @keyframes modalScaleOut {
+      from {
+        opacity: 1;
+        transform: scale(1);
+      }
+      to {
+        opacity: 0;
+        transform: scale(0.9);
+      }
+    }
+  `;
+}
+
+/**
+ * Injects animation keyframes into the document head
+ */
+export function ensureAnimationKeyframes(config: AnimationConfig): void {
+  // Include direction in styleId for float animations to avoid conflicts
+  const styleId = config.type === 'float' 
+    ? `modal-animation-${config.type}-${config.direction || 'up'}`
+    : `modal-animation-${config.type}`;
+  
+  // Check if keyframes already exist
+  if (document.getElementById(styleId)) {
+    return;
+  }
+
+  let keyframes: string;
+  
+  switch (config.type) {
+    case 'fade':
+      keyframes = createFadeKeyframes();
+      break;
+    case 'float':
+      keyframes = createFloatKeyframes(config.direction || 'up');
+      break;
+    case 'scale':
+      keyframes = createScaleKeyframes();
+      break;
+    default:
+      console.warn(`Unknown animation type: ${(config as any).type}`);
+      return;
+  }  const style = document.createElement('style');
+  style.id = styleId;
+  style.textContent = keyframes;
+  document.head.appendChild(style);
+}
+
+/**
+ * Creates animation styles for modal content
+ */
+export function createAnimationStyles(
+  config: AnimationConfig,
+  animationState: 'entering' | 'visible' | 'exiting'
+): React.CSSProperties {
+  if (animationState === 'visible') {
+    return {}; // No animation when fully visible
+  }
+
+  const mergedConfig = mergeAnimationConfig(config);
+  const isEntering = animationState === 'entering';
+  
+  let animationName: string;
+  
+  if (config.type === 'float') {
+    const direction = config.direction || 'up';
+    const directionSuffix = direction === 'up' ? 'Up' : 'Down';
+    const inOutSuffix = isEntering ? 'In' : 'Out';
+    animationName = `modalFloat${directionSuffix}${inOutSuffix}`;
+  } else {
+    const typeName = config.type.charAt(0).toUpperCase() + config.type.slice(1);
+    const inOutSuffix = isEntering ? 'In' : 'Out';
+    animationName = `modal${typeName}${inOutSuffix}`;
+  }
+
+  return {
+    animation: `${animationName} ${mergedConfig.duration}ms ease-out both`,
+  };
 }
