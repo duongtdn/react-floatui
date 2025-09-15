@@ -77,7 +77,7 @@ export interface ModalOptions {
 /**
  * Configuration for registering a modal component
  */
-export interface ModalRegistration<T = any> {
+export interface ModalRegistration<T = unknown> {
   /** Unique name identifier for the modal */
   name: string;
   /** React component to render for this modal */
@@ -87,7 +87,7 @@ export interface ModalRegistration<T = any> {
 /**
  * Internal representation of a modal instance
  */
-export interface ModalInstance<T = any> {
+export interface ModalInstance<T = unknown> {
   /** Unique identifier for this modal instance */
   id: string;
   /** Name of the registered modal */
@@ -120,7 +120,7 @@ export interface ModalHandle<T = unknown> {
  */
 export interface ModalAPI {
   /** Open a registered modal and return a promise that resolves when the modal is closed */
-  open: <TResult = unknown, TParams = any>(
+  open: <TResult = unknown, TParams = unknown>(
     name: string,
     params?: TParams,
     options?: ModalOptions
@@ -132,9 +132,9 @@ export interface ModalAPI {
  */
 export interface ModalContextValue {
   /** Array of currently active modal instances */
-  modals: ModalInstance[];
+  modals: ModalInstance<unknown>[];
   /** Function to open a new modal */
-  openModal: <T = any>(
+  openModal: <T = unknown>(
     name: string,
     component: ComponentType<T>,
     params?: T,

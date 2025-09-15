@@ -10,7 +10,7 @@ interface UIKitProviderProps {
 
 /**
  * Main UIKit provider component that coordinates all UI components
- * Currently supports modals, with plans to add toasts, popups, etc.
+ * Currently focused on modals, with a clean architecture for future expansion
  */
 export function UIKitProvider({ children }: UIKitProviderProps) {
   return (

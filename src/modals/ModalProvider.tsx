@@ -1,7 +1,8 @@
 import React, { createContext, useContext, useState, useCallback, ReactNode } from 'react';
 import { ComponentType } from 'react';
 import { ModalInstance, ModalOptions, ModalContextValue } from './types';
-import { mergeModalOptions, generateModalId } from './modalUtils';
+import { mergeModalOptions } from './config';
+import { generateModalId } from './utils';
 import { ModalContainer } from './ModalContainer';
 
 /**
@@ -20,30 +21,29 @@ interface ModalProviderProps {
  * Modal provider component that manages modal state and rendering
  */
 export function ModalProvider({ children }: ModalProviderProps) {
-  const [modals, setModals] = useState<ModalInstance[]>([]);
+  const [modals, setModals] = useState<ModalInstance<unknown>[]>([]);
 
   const openModal = useCallback(
-    <T = any>(
+    function<T = unknown>(
       name: string,
       component: ComponentType<T>,
       params?: T,
       options?: ModalOptions
-    ): Promise<unknown> => {
+    ): Promise<unknown> {
       return new Promise((resolve, reject) => {
-        const modalInstance: ModalInstance<T> = {
+        const modalInstance: ModalInstance<unknown> = {
           id: generateModalId(),
           name,
-          component,
-          params: params || ({} as T),
+          component: component as ComponentType<unknown>,
+          params: params || ({} as unknown),
           options: mergeModalOptions(options),
           promise: { resolve, reject },
         };
 
         setModals(prev => [...prev, modalInstance]);
       });
-    },
-    []
-  );
+    }
+	,[]);
 
   const closeModal = useCallback((id: string, result?: unknown, isRejection = false) => {
     setModals(prev => {

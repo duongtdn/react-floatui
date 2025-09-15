@@ -1,7 +1,7 @@
 import React, { memo } from 'react';
 import { createPortal } from 'react-dom';
 import { ModalInstance } from './types';
-import { MODAL_CONTAINER_STYLES } from './modalUtils';
+import { MODAL_CONTAINER_STYLES } from './config';
 import { ModalOverlay } from './ModalOverlay';
 
 /**

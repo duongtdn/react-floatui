@@ -1,15 +1,8 @@
-import React, { useCallback, useEffect, useState, memo } from 'react';
+import React, { useCallback, useEffect, useState, memo, ComponentType } from 'react';
 import { ModalInstance } from './types';
-import {
-  createModalOverlayStyles,
-  applyBlurBackground,
-  removeBlurBackground,
-  preventBodyScroll,
-  restoreBodyScroll,
-  ensureAnimationKeyframes,
-  createAnimationStyles,
-  mergeAnimationConfig
-} from './modalUtils';
+import { createModalOverlayStyles } from './config';
+import { BlurBackgroundManager, ScrollManager } from './domEffects';
+import { ensureAnimationKeyframes, createAnimationStyles, mergeAnimationConfig } from './animation';
 import { ModalInstanceContext } from '../useModalInstance';
 import { ModalErrorBoundary } from '../ErrorBoundary';
 
@@ -23,7 +16,7 @@ interface ModalOverlayProps {
 }
 
 export const ModalOverlay = memo<ModalOverlayProps>(({ modal, stackIndex, onClose }) => {
-  const Component = modal.component;
+  const Component = modal.component as ComponentType<any>;
   const [animationState, setAnimationState] = useState<'entering' | 'visible' | 'exiting'>('entering');
 
   const animationConfig = mergeAnimationConfig(modal.options.animation);
@@ -79,20 +72,20 @@ export const ModalOverlay = memo<ModalOverlayProps>(({ modal, stackIndex, onClos
   // Apply/remove blur and scroll prevention effects
   useEffect(() => {
     if (modal.options.blurBackground > 0) {
-      applyBlurBackground(modal.options.blurBackground);
+      BlurBackgroundManager.apply(modal.options.blurBackground);
     }
 
     if (modal.options.preventScroll) {
-      preventBodyScroll();
+      ScrollManager.prevent();
     }
 
     return () => {
       if (modal.options.blurBackground > 0) {
-        removeBlurBackground();
+        BlurBackgroundManager.remove();
       }
 
       if (modal.options.preventScroll) {
-        restoreBodyScroll();
+        ScrollManager.restore();
       }
     };
   }, [modal.options.blurBackground, modal.options.preventScroll]);
@@ -115,7 +108,7 @@ export const ModalOverlay = memo<ModalOverlayProps>(({ modal, stackIndex, onClos
               ...createAnimationStyles(animationConfig, animationState),
             }}
           >
-            <Component {...modal.params} />
+            <Component {...(modal.params as any)} />
           </div>
         </ModalErrorBoundary>
       </ModalInstanceContext.Provider>

@@ -2,7 +2,7 @@
 export { UIKit } from './UIKit';
 export { useModal } from './useModal';
 export { useModalInstance } from './useModalInstance';
-export { ModalErrorBoundary } from './ErrorBoundary';
+export { UIKitErrorBoundary, ModalErrorBoundary } from './ErrorBoundary';
 export type {
   ModalRegistration,
   ModalHandle,

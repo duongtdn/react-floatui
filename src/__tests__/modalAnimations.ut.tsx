@@ -4,17 +4,21 @@ import '@testing-library/jest-dom';
 import { UIKitProvider } from '../Provider';
 import { useModal } from '../useModal';
 import { useModalInstance } from '../useModalInstance';
-import { 
-  mergeAnimationConfig, 
-  ensureAnimationKeyframes, 
+import {
+  mergeAnimationConfig,
+  ensureAnimationKeyframes,
   createAnimationStyles,
-  DEFAULT_ANIMATION_CONFIG,
-  DEFAULT_ANIMATION_DURATION
-} from '../modals/modalUtils';
+  DEFAULT_ANIMATION_CONFIG
+} from '../modals/animation';
+import { ANIMATION_DEFAULTS } from '../modals/constants';
 import type { AnimationConfig } from '../modals/types';
 
 // Mock modal component for animation testing
-function AnimationTestModal({ id }: { id?: string }) {
+interface AnimationTestModalProps {
+  id?: string;
+}
+
+function AnimationTestModal({ id }: AnimationTestModalProps) {
   const modal = useModalInstance();
 
   return (
@@ -27,7 +31,7 @@ function AnimationTestModal({ id }: { id?: string }) {
 
 // Test wrapper for animation testing
 function AnimationTestWrapper() {
-  const modal = useModal([{ name: 'anim', comp: AnimationTestModal }]);
+  const modal = useModal([{ name: 'anim', comp: AnimationTestModal as any }]);
   const [isOpen, setIsOpen] = React.useState(false);
 
   const openWithAnimation = async (animation: AnimationConfig) => {
@@ -94,7 +98,7 @@ describe('Modal Animations', () => {
     it('merges fade animation config with defaults', () => {
       const config: AnimationConfig = { type: 'fade', duration: 500 };
       const merged = mergeAnimationConfig(config);
-      
+
       expect(merged).toEqual({
         type: 'fade',
         duration: 500
@@ -104,10 +108,10 @@ describe('Modal Animations', () => {
     it('merges float animation config with defaults', () => {
       const config: AnimationConfig = { type: 'float' };
       const merged = mergeAnimationConfig(config);
-      
+
       expect(merged).toEqual({
         type: 'float',
-        duration: DEFAULT_ANIMATION_DURATION,
+        duration: ANIMATION_DEFAULTS.DURATION,
         direction: 'up'
       });
     });
@@ -115,7 +119,7 @@ describe('Modal Animations', () => {
     it('respects custom float direction', () => {
       const config: AnimationConfig = { type: 'float', direction: 'down', duration: 400 };
       const merged = mergeAnimationConfig(config);
-      
+
       expect(merged).toEqual({
         type: 'float',
         direction: 'down',
@@ -126,10 +130,10 @@ describe('Modal Animations', () => {
     it('merges scale animation config with defaults', () => {
       const config: AnimationConfig = { type: 'scale' };
       const merged = mergeAnimationConfig(config);
-      
+
       expect(merged).toEqual({
         type: 'scale',
-        duration: DEFAULT_ANIMATION_DURATION
+        duration: ANIMATION_DEFAULTS.DURATION
       });
     });
   });
@@ -138,7 +142,7 @@ describe('Modal Animations', () => {
     it('creates fade keyframes in document head', () => {
       const config: AnimationConfig = { type: 'fade', duration: 200 };
       ensureAnimationKeyframes(config);
-      
+
       const styleElement = document.getElementById('modal-animation-fade');
       expect(styleElement).toBeInTheDocument();
       expect(styleElement?.textContent).toContain('@keyframes modalFadeIn');
@@ -148,7 +152,7 @@ describe('Modal Animations', () => {
     it('creates float up keyframes in document head', () => {
       const config: AnimationConfig = { type: 'float', direction: 'up', duration: 300 };
       ensureAnimationKeyframes(config);
-      
+
       const styleElement = document.getElementById('modal-animation-float-up');
       expect(styleElement).toBeInTheDocument();
       expect(styleElement?.textContent).toContain('@keyframes modalFloatUpIn');
@@ -159,7 +163,7 @@ describe('Modal Animations', () => {
     it('creates float down keyframes in document head', () => {
       const config: AnimationConfig = { type: 'float', direction: 'down', duration: 300 };
       ensureAnimationKeyframes(config);
-      
+
       const styleElement = document.getElementById('modal-animation-float-down');
       expect(styleElement).toBeInTheDocument();
       expect(styleElement?.textContent).toContain('@keyframes modalFloatDownIn');
@@ -170,7 +174,7 @@ describe('Modal Animations', () => {
     it('creates scale keyframes in document head', () => {
       const config: AnimationConfig = { type: 'scale', duration: 250 };
       ensureAnimationKeyframes(config);
-      
+
       const styleElement = document.getElementById('modal-animation-scale');
       expect(styleElement).toBeInTheDocument();
       expect(styleElement?.textContent).toContain('@keyframes modalScaleIn');
@@ -181,10 +185,10 @@ describe('Modal Animations', () => {
 
     it('does not duplicate keyframes for same animation type', () => {
       const config: AnimationConfig = { type: 'fade', duration: 200 };
-      
+
       ensureAnimationKeyframes(config);
       ensureAnimationKeyframes(config);
-      
+
       const styleElements = document.querySelectorAll('#modal-animation-fade');
       expect(styleElements).toHaveLength(1);
     });
@@ -192,13 +196,13 @@ describe('Modal Animations', () => {
     it('creates separate keyframes for different float directions', () => {
       const upConfig: AnimationConfig = { type: 'float', direction: 'up', duration: 300 };
       const downConfig: AnimationConfig = { type: 'float', direction: 'down', duration: 300 };
-      
+
       ensureAnimationKeyframes(upConfig);
       ensureAnimationKeyframes(downConfig);
-      
+
       const upStyle = document.getElementById('modal-animation-float-up');
       const downStyle = document.getElementById('modal-animation-float-down');
-      
+
       expect(upStyle).toBeInTheDocument();
       expect(downStyle).toBeInTheDocument();
       expect(upStyle?.textContent).toContain('modalFloatUpIn');
@@ -210,7 +214,7 @@ describe('Modal Animations', () => {
     it('creates entering animation styles', () => {
       const config: AnimationConfig = { type: 'fade', duration: 300 };
       const styles = createAnimationStyles(config, 'entering');
-      
+
       expect(styles).toEqual({
         animation: 'modalFadeIn 300ms ease-out both'
       });
@@ -219,7 +223,7 @@ describe('Modal Animations', () => {
     it('creates exiting animation styles', () => {
       const config: AnimationConfig = { type: 'scale', duration: 250 };
       const styles = createAnimationStyles(config, 'exiting');
-      
+
       expect(styles).toEqual({
         animation: 'modalScaleOut 250ms ease-out both'
       });
@@ -229,11 +233,11 @@ describe('Modal Animations', () => {
       const config: AnimationConfig = { type: 'float', direction: 'up', duration: 400 };
       const enteringStyles = createAnimationStyles(config, 'entering');
       const exitingStyles = createAnimationStyles(config, 'exiting');
-      
+
       expect(enteringStyles).toEqual({
         animation: 'modalFloatUpIn 400ms ease-out both'
       });
-      
+
       expect(exitingStyles).toEqual({
         animation: 'modalFloatUpOut 400ms ease-out both'
       });
@@ -243,11 +247,11 @@ describe('Modal Animations', () => {
       const config: AnimationConfig = { type: 'float', direction: 'down', duration: 350 };
       const enteringStyles = createAnimationStyles(config, 'entering');
       const exitingStyles = createAnimationStyles(config, 'exiting');
-      
+
       expect(enteringStyles).toEqual({
         animation: 'modalFloatDownIn 350ms ease-out both'
       });
-      
+
       expect(exitingStyles).toEqual({
         animation: 'modalFloatDownOut 350ms ease-out both'
       });
@@ -256,7 +260,7 @@ describe('Modal Animations', () => {
     it('returns empty styles for visible state', () => {
       const config: AnimationConfig = { type: 'fade', duration: 300 };
       const styles = createAnimationStyles(config, 'visible');
-      
+
       expect(styles).toEqual({});
     });
   });
@@ -278,7 +282,7 @@ describe('Modal Animations', () => {
       // Check that keyframes were injected
       const styleElement = document.getElementById('modal-animation-fade');
       expect(styleElement).toBeInTheDocument();
-      
+
       // Check that animation styles are applied to the modal content wrapper
       const modalContent = screen.getByTestId('animation-modal').parentElement;
       const inlineStyle = modalContent?.getAttribute('style') || '';
@@ -366,7 +370,7 @@ describe('Modal Animations', () => {
 
     it('uses default animation when none specified', async () => {
       const DefaultAnimationWrapper = () => {
-        const modal = useModal([{ name: 'default', comp: AnimationTestModal }]);
+        const modal = useModal([{ name: 'default', comp: AnimationTestModal as any }]);
 
         return (
           <button
@@ -400,23 +404,23 @@ describe('Modal Animations', () => {
     it('handles unknown animation type gracefully', () => {
       // This test ensures the function doesn't crash with unknown types
       const consoleSpy = jest.spyOn(console, 'warn').mockImplementation();
-      
+
       const unknownConfig = { type: 'unknown', duration: 300 } as any;
-      
+
       // Should not throw an error
       expect(() => ensureAnimationKeyframes(unknownConfig)).not.toThrow();
-      
+
       // Should log a warning
       expect(consoleSpy).toHaveBeenCalledWith('Unknown animation type: unknown');
-      
+
       consoleSpy.mockRestore();
     });
 
     it('handles missing duration in animation config', () => {
       const config: AnimationConfig = { type: 'fade' } as any;
       const merged = mergeAnimationConfig(config);
-      
-      expect(merged.duration).toBe(DEFAULT_ANIMATION_DURATION);
+
+      expect(merged.duration).toBe(ANIMATION_DEFAULTS.DURATION);
     });
   });
 

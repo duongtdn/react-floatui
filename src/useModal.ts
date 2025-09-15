@@ -12,7 +12,7 @@ export function useModal(registrations: ModalRegistration[]): ModalAPI {
 
   // Create a lookup map for registered modals
   const modalMap = useMemo(() => {
-    const map = new Map<string, React.ComponentType<any>>();
+    const map = new Map<string, React.ComponentType<unknown>>();
     registrations.forEach(reg => {
       if (!reg.name || !reg.comp) {
         console.warn('Invalid modal registration:', reg);
@@ -28,7 +28,7 @@ export function useModal(registrations: ModalRegistration[]): ModalAPI {
     return map;
   }, [registrations]);
 
-  const open = useCallback(<TResult = unknown, TParams = any>(
+  const open = useCallback(<TResult = unknown, TParams = unknown>(
     name: string,
     params?: TParams,
     options?: ModalOptions
