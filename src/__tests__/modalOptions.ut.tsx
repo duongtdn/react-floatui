@@ -18,7 +18,7 @@ function TestModal({ message }: { message: string }) {
 
 // Test wrapper component
 function TestWrapper() {
-  const modal = useModal([{ name: 'test', comp: TestModal }]);
+  const modal = useModal([{ name: 'test', comp: TestModal as React.ComponentType<any> }]);
   const [result, setResult] = React.useState<string>('');
 
   const openModalWithOptions = async (options: any) => {
@@ -259,7 +259,7 @@ describe('Modal Options', () => {
 
   it('closes on ESC when explicitly enabled', async () => {
     const TestWrapperWithEsc = () => {
-      const modal = useModal([{ name: 'test', comp: TestModal }]);
+      const modal = useModal([{ name: 'test', comp: TestModal as React.ComponentType<any> }]);
       const [result, setResult] = React.useState<string>('');
 
       const openModalWithEsc = async () => {
@@ -302,7 +302,7 @@ describe('Modal Options', () => {
 
   it('closes on outside click when explicitly enabled', async () => {
     const TestWrapperWithOutsideClick = () => {
-      const modal = useModal([{ name: 'test', comp: TestModal }]);
+      const modal = useModal([{ name: 'test', comp: TestModal as React.ComponentType<any> }]);
       const [result, setResult] = React.useState<string>('');
 
       const openModalWithOutsideClick = async () => {

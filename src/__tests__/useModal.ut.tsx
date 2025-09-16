@@ -16,8 +16,8 @@ function AnotherMockModal({ title }: { title: string }) {
 // Test component that uses useModal
 function TestComponent() {
   const modal = useModal([
-    { name: 'test-modal', comp: MockModal },
-    { name: 'another-modal', comp: AnotherMockModal }
+    { name: 'test-modal', comp: MockModal as React.ComponentType<any> },
+    { name: 'another-modal', comp: AnotherMockModal as React.ComponentType<any> }
   ]);
 
   const [result, setResult] = React.useState<string>('');
@@ -62,7 +62,7 @@ function TestComponent() {
 // Test component outside provider
 function TestComponentOutsideProvider() {
   try {
-    useModal([{ name: 'test', comp: MockModal }]);
+    useModal([{ name: 'test', comp: MockModal as React.ComponentType<any> }]);
     return <div>useModal worked</div>;
   } catch (error) {
     return <div data-testid="error">{(error as Error).message}</div>;

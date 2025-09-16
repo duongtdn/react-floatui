@@ -18,7 +18,8 @@
     "declarationMap": true,
     "sourceMap": true,
     "outDir": "./dist",
-    "jsx": "react-jsx"
+    "jsx": "react-jsx",
+    "types": ["jest", "@testing-library/jest-dom"]
   },
   "include": [
     "src"
@@ -26,7 +27,6 @@
   "exclude": [
     "node_modules",
     "dist",
-    "example",
-    "**/__tests__/**"
+    "example"
   ]
 }

@@ -1,5 +1,6 @@
 import React, { ReactNode } from 'react';
 import { ModalProvider } from './modals';
+import { ToastProvider } from './toasts';
 
 /**
  * Props for UIKitProvider component
@@ -10,12 +11,14 @@ interface UIKitProviderProps {
 
 /**
  * Main UIKit provider component that coordinates all UI components
- * Currently focused on modals, with a clean architecture for future expansion
+ * Provides modal and toast functionality with clean architecture for future expansion
  */
 export function UIKitProvider({ children }: UIKitProviderProps) {
   return (
     <ModalProvider>
-      {children}
+      <ToastProvider>
+        {children}
+      </ToastProvider>
     </ModalProvider>
   );
 }

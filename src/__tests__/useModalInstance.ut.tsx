@@ -58,8 +58,8 @@ function ComponentOutsideModalButInsideProvider() {
 // Test wrapper component
 function TestWrapper() {
   const modal = useModal([
-    { name: 'test-modal', comp: TestModal },
-    { name: 'value-test-modal', comp: ValueTestModal }
+    { name: 'test-modal', comp: TestModal as React.ComponentType<any> },
+    { name: 'value-test-modal', comp: ValueTestModal as React.ComponentType<any> }
   ]);
 
   const [result, setResult] = React.useState<string>('');
