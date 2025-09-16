@@ -57,16 +57,13 @@ function ComponentOutsideModalButInsideProvider() {
 
 // Test wrapper component
 function TestWrapper() {
-  const modal = useModal([
-    { name: 'test-modal', comp: TestModal as React.ComponentType<any> },
-    { name: 'value-test-modal', comp: ValueTestModal as React.ComponentType<any> }
-  ]);
+  const modal = useModal();
 
   const [result, setResult] = React.useState<string>('');
 
   const handleOpenModal = async () => {
     try {
-      const res = await modal.open('test-modal', { message: 'Test Message' });
+      const res = await modal.show(TestModal, { message: 'Test Message' });
       setResult(`Resolved: ${res}`);
     } catch (error) {
       setResult(`Rejected: ${error}`);
@@ -75,7 +72,7 @@ function TestWrapper() {
 
   const handleOpenValueTestModal = async () => {
     try {
-      const res = await modal.open('value-test-modal', {});
+      const res = await modal.show(ValueTestModal, {});
       setResult(`Resolved: ${JSON.stringify(res)}`);
     } catch (error) {
       if (error instanceof Error) {

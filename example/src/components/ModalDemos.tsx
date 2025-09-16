@@ -337,24 +337,19 @@ function LongContentModal() {
 }
 
 export function ModalDemos() {
-  const modal = useModal([
-    { name: 'dialog', comp: DialogModal as any },
-    { name: 'alert', comp: AlertModal as any },
-    { name: 'feature', comp: FeatureDemoModal as any },
-    { name: 'longContent', comp: LongContentModal as any }
-  ]);
+  const modal = useModal();
 
   const [result, setResult] = React.useState<string>('');
 
   const handleDialog = async () => {
     try {
-      const answer = await modal.open('dialog', {
+      const answer = await modal.show(DialogModal, {
         message: 'Do you want to use React UIKit?'
       });
       setResult(`Dialog result: ${answer}`);
 
       // Show success alert
-      await modal.open('alert', {
+      await modal.show(AlertModal, {
         title: 'Success!',
         message: `You selected: ${answer}`,
         variant: 'success'
@@ -372,7 +367,7 @@ export function ModalDemos() {
       error: { title: 'Error', message: 'Something went wrong!' }
     };
 
-    await modal.open('alert', {
+    await modal.show(AlertModal, {
       ...messages[variant],
       variant
     });
@@ -381,7 +376,7 @@ export function ModalDemos() {
   // Modal Options Demos
   const handleBlurDemo = async () => {
     try {
-      const result = await modal.open('feature',
+      const result = await modal.show(FeatureDemoModal,
         { feature: 'Blur Background (5px)' },
         { blurBackground: 5 }
       );
@@ -393,7 +388,7 @@ export function ModalDemos() {
 
   const handleNoOverlayDemo = async () => {
     try {
-      const result = await modal.open('feature',
+      const result = await modal.show(FeatureDemoModal,
         { feature: 'No Overlay' },
         { overlay: false }
       );
@@ -405,7 +400,7 @@ export function ModalDemos() {
 
   const handleCustomOverlayDemo = async () => {
     try {
-      const result = await modal.open('feature',
+      const result = await modal.show(FeatureDemoModal,
         { feature: 'Custom Red Overlay' },
         { overlay: { color: '255, 0, 0', opacity: 0.7 } }
       );
@@ -417,7 +412,7 @@ export function ModalDemos() {
 
   const handleLongContentDemo = async () => {
     try {
-      const result = await modal.open('longContent', {});
+      const result = await modal.show(LongContentModal, {});
       setResult(`Long content demo: ${result}`);
     } catch (error) {
       setResult(`Long content demo cancelled: ${error}`);
@@ -426,7 +421,7 @@ export function ModalDemos() {
 
   const handleAllowScrollDemo = async () => {
     try {
-      const result = await modal.open('feature',
+      const result = await modal.show(FeatureDemoModal,
         { feature: 'Allow Scroll' },
         { preventScroll: false }
       );
@@ -438,7 +433,7 @@ export function ModalDemos() {
 
   const handleCombinedDemo = async () => {
     try {
-      const result = await modal.open('feature',
+      const result = await modal.show(FeatureDemoModal,
         { feature: 'Combined: Blur + Custom Overlay + ESC + Outside Click' },
         {
           blurBackground: 3,
@@ -456,7 +451,7 @@ export function ModalDemos() {
   // Animation demos
   const handleFadeAnimation = async () => {
     try {
-      const result = await modal.open('feature',
+      const result = await modal.show(FeatureDemoModal,
         { feature: 'Fade Animation (300ms)' },
         {
           animation: { type: 'fade', duration: 300 },
@@ -471,7 +466,7 @@ export function ModalDemos() {
 
   const handleFloatUpAnimation = async () => {
     try {
-      const result = await modal.open('feature',
+      const result = await modal.show(FeatureDemoModal,
         { feature: 'Float Up Animation (400ms)' },
         {
           animation: { type: 'float', direction: 'up', duration: 400 },
@@ -486,7 +481,7 @@ export function ModalDemos() {
 
   const handleFloatDownAnimation = async () => {
     try {
-      const result = await modal.open('feature',
+      const result = await modal.show(FeatureDemoModal,
         { feature: 'Float Down Animation (350ms)' },
         {
           animation: { type: 'float', direction: 'down', duration: 300 },
@@ -501,7 +496,7 @@ export function ModalDemos() {
 
   const handleScaleAnimation = async () => {
     try {
-      const result = await modal.open('feature',
+      const result = await modal.show(FeatureDemoModal,
         { feature: 'Scale Animation (250ms)' },
         {
           animation: { type: 'scale', duration: 250 },
@@ -516,7 +511,7 @@ export function ModalDemos() {
 
   const handleFastAnimation = async () => {
     try {
-      const result = await modal.open('feature',
+      const result = await modal.show(FeatureDemoModal,
         { feature: 'Fast Fade Animation (100ms)' },
         {
           animation: { type: 'fade', duration: 100 },
@@ -531,7 +526,7 @@ export function ModalDemos() {
 
   const handleSlowAnimation = async () => {
     try {
-      const result = await modal.open('feature',
+      const result = await modal.show(FeatureDemoModal,
         { feature: 'Slow Scale Animation (800ms)' },
         {
           animation: { type: 'scale', duration: 800 },
@@ -546,7 +541,7 @@ export function ModalDemos() {
 
   const handleEscEnabledDemo = async () => {
     try {
-      const result = await modal.open('feature',
+      const result = await modal.show(FeatureDemoModal,
         { feature: 'ESC Close Enabled' },
         { closeOnEsc: true }
       );
@@ -558,7 +553,7 @@ export function ModalDemos() {
 
   const handleOutsideClickEnabledDemo = async () => {
     try {
-      const result = await modal.open('feature',
+      const result = await modal.show(FeatureDemoModal,
         { feature: 'Outside Click Close Enabled' },
         { closeOnClickOutside: true }
       );
@@ -929,7 +924,7 @@ export function ModalDemos() {
             <h4 style={{ margin: '0 0 0.5rem 0', color: '#007bff' }}>Core Features</h4>
             <ul style={{ margin: 0, paddingLeft: '1.5rem', color: '#666', fontSize: '0.9rem' }}>
               <li>Promise-based modal API</li>
-              <li>Modal registration with useModal</li>
+              <li>Direct modal component usage</li>
               <li>useModalInstance for resolve/reject</li>
               <li>Portal-based rendering</li>
               <li>Multiple modal types</li>

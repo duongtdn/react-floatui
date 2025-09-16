@@ -75,7 +75,7 @@ export interface ModalOptions {
 }
 
 /**
- * Configuration for registering a modal component
+ * Configuration for registering a modal component (deprecated - no longer used)
  */
 export interface ModalRegistration<T = unknown> {
   /** Unique name identifier for the modal */
@@ -116,13 +116,13 @@ export interface ModalHandle<T = unknown> {
 }
 
 /**
- * API provided by the useModal hook
+ * Configurable modal API that applies default options
  */
-export interface ModalAPI {
-  /** Open a registered modal and return a promise that resolves when the modal is closed */
-  open: <TResult = unknown, TParams = unknown>(
-    name: string,
-    params?: TParams,
+export interface ConfigurableModalAPI {
+  /** Show a modal with component and props, using default config */
+  show: <TResult = unknown, TProps = unknown>(
+    component: ComponentType<TProps>,
+    props?: TProps,
     options?: ModalOptions
   ) => Promise<TResult>;
 }
@@ -133,9 +133,8 @@ export interface ModalAPI {
 export interface ModalContextValue {
   /** Array of currently active modal instances */
   modals: ModalInstance<unknown>[];
-  /** Function to open a new modal */
-  openModal: <T = unknown>(
-    name: string,
+  /** Function to show a modal directly without registration */
+  showModal: <T = unknown>(
     component: ComponentType<T>,
     params?: T,
     options?: ModalOptions

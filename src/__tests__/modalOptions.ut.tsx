@@ -18,12 +18,12 @@ function TestModal({ message }: { message: string }) {
 
 // Test wrapper component
 function TestWrapper() {
-  const modal = useModal([{ name: 'test', comp: TestModal as React.ComponentType<any> }]);
+  const modal = useModal();
   const [result, setResult] = React.useState<string>('');
 
   const openModalWithOptions = async (options: any) => {
     try {
-      const res = await modal.open('test', { message: 'Test message' }, options);
+      const res = await modal.show(TestModal, { message: 'Test message' }, options);
       setResult(`Resolved: ${res}`);
     } catch (error) {
       setResult(`Rejected: ${error}`);
@@ -259,12 +259,12 @@ describe('Modal Options', () => {
 
   it('closes on ESC when explicitly enabled', async () => {
     const TestWrapperWithEsc = () => {
-      const modal = useModal([{ name: 'test', comp: TestModal as React.ComponentType<any> }]);
+      const modal = useModal();
       const [result, setResult] = React.useState<string>('');
 
       const openModalWithEsc = async () => {
         try {
-          const res = await modal.open('test', { message: 'Test message' }, { closeOnEsc: true });
+          const res = await modal.show(TestModal, { message: 'Test message' }, { closeOnEsc: true });
           setResult(`Resolved: ${res}`);
         } catch (error) {
           setResult(`Rejected: ${error}`);
@@ -302,12 +302,12 @@ describe('Modal Options', () => {
 
   it('closes on outside click when explicitly enabled', async () => {
     const TestWrapperWithOutsideClick = () => {
-      const modal = useModal([{ name: 'test', comp: TestModal as React.ComponentType<any> }]);
+      const modal = useModal();
       const [result, setResult] = React.useState<string>('');
 
       const openModalWithOutsideClick = async () => {
         try {
-          const res = await modal.open('test', { message: 'Test message' }, { closeOnClickOutside: true });
+          const res = await modal.show(TestModal, { message: 'Test message' }, { closeOnClickOutside: true });
           setResult(`Resolved: ${res}`);
         } catch (error) {
           setResult(`Rejected: ${error}`);

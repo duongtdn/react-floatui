@@ -31,13 +31,13 @@ function AnimationTestModal({ id }: AnimationTestModalProps) {
 
 // Test wrapper for animation testing
 function AnimationTestWrapper() {
-  const modal = useModal([{ name: 'anim', comp: AnimationTestModal as any }]);
+  const modal = useModal();
   const [isOpen, setIsOpen] = React.useState(false);
 
   const openWithAnimation = async (animation: AnimationConfig) => {
     setIsOpen(true);
     try {
-      await modal.open('anim', {}, { animation });
+      await modal.show(AnimationTestModal, {}, { animation });
     } catch (error) {
       // Handle modal rejection
     } finally {
@@ -370,11 +370,11 @@ describe('Modal Animations', () => {
 
     it('uses default animation when none specified', async () => {
       const DefaultAnimationWrapper = () => {
-        const modal = useModal([{ name: 'default', comp: AnimationTestModal as any }]);
+        const modal = useModal();
 
         return (
           <button
-            onClick={() => modal.open('default', {})}
+            onClick={() => modal.show(AnimationTestModal, {})}
             data-testid="open-default"
           >
             Open Default
@@ -427,21 +427,18 @@ describe('Modal Animations', () => {
   describe('Multiple Modals with Different Animations', () => {
     it('handles multiple modals with different animation types', async () => {
       const MultiAnimationWrapper = () => {
-        const modal = useModal([
-          { name: 'fade', comp: (props: any) => <AnimationTestModal id="fade" {...props} /> },
-          { name: 'scale', comp: (props: any) => <AnimationTestModal id="scale" {...props} /> }
-        ]);
+        const modal = useModal();
 
         return (
           <div>
             <button
-              onClick={() => modal.open('fade', {}, { animation: { type: 'fade', duration: 200 } })}
+              onClick={() => modal.show((props: any) => <AnimationTestModal id="fade" {...props} />, {}, { animation: { type: 'fade', duration: 200 } })}
               data-testid="open-fade-multi"
             >
               Open Fade
             </button>
             <button
-              onClick={() => modal.open('scale', {}, { animation: { type: 'scale', duration: 250 } })}
+              onClick={() => modal.show((props: any) => <AnimationTestModal id="scale" {...props} />, {}, { animation: { type: 'scale', duration: 250 } })}
               data-testid="open-scale-multi"
             >
               Open Scale

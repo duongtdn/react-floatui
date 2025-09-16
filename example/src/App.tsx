@@ -1,4 +1,3 @@
-import React from 'react';
 import { UIKit } from '@duongtdn/react-uikit';
 import { Tabs } from './components/Tabs';
 import { ModalDemos } from './components/ModalDemos';

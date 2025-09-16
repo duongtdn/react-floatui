@@ -23,9 +23,8 @@ interface ModalProviderProps {
 export function ModalProvider({ children }: ModalProviderProps) {
   const [modals, setModals] = useState<ModalInstance<unknown>[]>([]);
 
-  const openModal = useCallback(
+  const showModal = useCallback(
     function<T = unknown>(
-      name: string,
       component: ComponentType<T>,
       params?: T,
       options?: ModalOptions
@@ -33,7 +32,7 @@ export function ModalProvider({ children }: ModalProviderProps) {
       return new Promise((resolve, reject) => {
         const modalInstance: ModalInstance<unknown> = {
           id: generateModalId(),
-          name,
+          name: `modal-${Date.now()}`, // Generate unique name for modals
           component: component as ComponentType<unknown>,
           params: params || ({} as unknown),
           options: mergeModalOptions(options),
@@ -61,7 +60,7 @@ export function ModalProvider({ children }: ModalProviderProps) {
 
   const contextValue: ModalContextValue = {
     modals,
-    openModal,
+    showModal,
     closeModal
   };
 

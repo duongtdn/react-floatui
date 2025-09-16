@@ -17,18 +17,18 @@ function EffectsTestModal() {
 
 // Test wrapper for effects
 function EffectsTestWrapper() {
-  const modal = useModal([{ name: 'effects', comp: EffectsTestModal }]);
+  const modal = useModal();
 
   return (
     <div>
       <button
-        onClick={() => modal.open('effects', {}, { preventScroll: true, blurBackground: 5 })}
+        onClick={() => modal.show(EffectsTestModal, {}, { preventScroll: true, blurBackground: 5 })}
         data-testid="open-with-effects"
       >
         Open with effects
       </button>
       <button
-        onClick={() => modal.open('effects', {}, { preventScroll: false, blurBackground: 0 })}
+        onClick={() => modal.show(EffectsTestModal, {}, { preventScroll: false, blurBackground: 0 })}
         data-testid="open-without-effects"
       >
         Open without effects
@@ -169,18 +169,18 @@ describe('Modal Effects', () => {
 
   it('handles multiple modals with different effects', async () => {
     const MultiModalWrapper = () => {
-      const modal = useModal([{ name: 'effects', comp: EffectsTestModal }]);
+      const modal = useModal();
 
       return (
         <div>
           <button
-            onClick={() => modal.open('effects', {}, { preventScroll: true })}
+            onClick={() => modal.show(EffectsTestModal, {}, { preventScroll: true })}
             data-testid="open-first"
           >
             Open First
           </button>
           <button
-            onClick={() => modal.open('effects', {}, { preventScroll: false })}
+            onClick={() => modal.show(EffectsTestModal, {}, { preventScroll: false })}
             data-testid="open-second"
           >
             Open Second

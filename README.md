@@ -47,6 +47,8 @@ function App() {
 
 ### 2. Using Modals
 
+The modal API allows you to show modals directly without registration, similar to the toast API:
+
 ```tsx
 import React from 'react';
 import { useModal, useModalInstance } from '@duongtdn/react-uikit';
@@ -67,13 +69,11 @@ function ConfirmModal({ message }: { message: string }) {
 
 // Use the modal in your component
 function MyComponent() {
-  const modal = useModal([
-    { name: 'confirm', comp: ConfirmModal }
-  ]);
+  const modal = useModal(); // No registration needed
 
   const handleClick = async () => {
     try {
-      const result = await modal.open('confirm',
+      const result = await modal.show(ConfirmModal,
         { message: 'Are you sure?' },
         { animation: { type: 'scale', duration: 300 } }
       );
@@ -84,6 +84,41 @@ function MyComponent() {
   };
 
   return <button onClick={handleClick}>Show Modal</button>;
+}
+```
+
+#### Default Configuration
+
+You can configure default modal options that apply to all modals from a specific hook instance:
+
+```tsx
+function MyComponent() {
+  // Create a modal hook with default options
+  const modal = useModal({
+    animation: { type: 'scale', duration: 300 },
+    overlay: { opacity: 0.8 },
+    closeOnEsc: true
+  });
+
+  const showConfirm = () => {
+    // Uses default animation and overlay settings
+    modal.show(ConfirmModal, { message: 'Are you sure?' });
+  };
+
+  const showInfo = () => {
+    // Override specific options while keeping other defaults
+    modal.show(InfoModal,
+      { message: 'Information' },
+      { animation: { type: 'fade' } } // Override animation, keep other defaults
+    );
+  };
+
+  return (
+    <div>
+      <button onClick={showConfirm}>Show Confirm</button>
+      <button onClick={showInfo}>Show Info</button>
+    </div>
+  );
 }
 ```
 
@@ -133,23 +168,23 @@ function MyComponent() {
 
 ### Modal API
 
-#### `useModal(registrations: ModalRegistration[]): ModalAPI`
+#### `useModal(): ConfigurableModalAPI`
 
-Hook for registering and opening modals.
-
-**Parameters:**
-- `registrations` - Array of modal registrations with `name` and `comp` properties
-
-**Returns:** Modal API with `open` method
-
-#### `modal.open(name, params?, options?): Promise<TResult>`
-
-Opens a registered modal.
+Hook for showing modals directly without registration, with optional default configuration.
 
 **Parameters:**
-- `name` - Registered modal name
+- `defaultConfig` (optional) - Default modal options applied to all modals from this hook
+
+**Returns:** Configurable Modal API with `show` method
+
+#### `modal.show(component, params?, options?): Promise<TResult>`
+
+Shows a modal with the specified component.
+
+**Parameters:**
+- `component` - React component to render as modal content
 - `params` - Props to pass to the modal component
-- `options` - Modal configuration options
+- `options` - Modal configuration options (merged with defaults)
 
 **Modal Options:**
 ```ts
@@ -218,6 +253,40 @@ interface ToastComponentProps {
 
 ## Advanced Usage
 
+### Modal Instance Isolation
+
+Each `useModal()` call creates an isolated instance with its own default configuration:
+
+```tsx
+function MyApp() {
+  // Each hook has its own configuration that doesn't interfere with others
+  const confirmModal = useModal({
+    animation: { type: 'scale', duration: 300 },
+    closeOnEsc: false
+  });
+
+  const infoModal = useModal({
+    animation: { type: 'fade', duration: 200 },
+    overlay: { opacity: 0.5 }
+  });
+
+  const alertModal = useModal(); // No defaults
+
+  // These all work independently with their own settings
+  const showConfirm = () => confirmModal.show(ConfirmModal, { message: 'Confirm?' });
+  const showInfo = () => infoModal.show(InfoModal, { message: 'Info' });
+  const showAlert = () => alertModal.show(AlertModal, { message: 'Alert!' });
+
+  return (
+    <div>
+      <button onClick={showConfirm}>Confirm</button>
+      <button onClick={showInfo}>Info</button>
+      <button onClick={showAlert}>Alert</button>
+    </div>
+  );
+}
+```
+
 ### Default Toast Configuration
 
 Create a toast hook with default settings:
@@ -236,7 +305,7 @@ topRightToast.show(SuccessToast, { message: 'Success!' });
 ### Complex Modal Animations
 
 ```ts
-const result = await modal.open('confirm', params, {
+const result = await modal.show(ConfirmModal, params, {
   animation: {
     type: 'float',
     direction: 'up',
@@ -293,8 +362,8 @@ interface UserFormData {
   email: string;
 }
 
-const result = await modal.open<UserFormData, { userId: string }>(
-  'userForm',
+const result = await modal.show<UserFormData>(
+  UserFormComponent,
   { userId: '123' }
 );
 // result is typed as UserFormData

@@ -5,9 +5,8 @@ export { useModalInstance } from './useModalInstance';
 export { useToast } from './useToast';
 export { UIKitErrorBoundary, ModalErrorBoundary } from './ErrorBoundary';
 export type {
-  ModalRegistration,
   ModalHandle,
-  ModalAPI,
+  ConfigurableModalAPI,
   ModalOptions,
   ModalOverlayConfig,
   AnimationType,

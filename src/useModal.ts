@@ -1,45 +1,45 @@
-import { useCallback, useMemo } from 'react';
+import { useMemo } from 'react';
+import { ComponentType } from 'react';
 import { useModalContext } from './modals';
-import { ModalRegistration, ModalAPI, ModalOptions } from './modals/types';
+import { ModalOptions, ConfigurableModalAPI } from './modals/types';
 
 /**
- * Hook for registering and opening modals
- * @param registrations - Array of modal registrations
- * @returns Modal API with open function
+ * Hook for showing modals with optional default configuration
+ *
+ * @param defaultConfig - Default options to apply to all modals shown via this hook
+ *
+ * @example
+ * ```tsx
+ * // Without defaults
+ * const modal = useModal();
+ * modal.show(ConfirmModal, { message: 'Are you sure?' });
+ *
+ * // With default configuration
+ * const animatedModal = useModal({
+ *   animation: { type: 'scale', duration: 300 },
+ *   overlay: { opacity: 0.8 }
+ * });
+ * animatedModal.show(ConfirmModal, { message: 'Are you sure?' }); // uses default animation
+ * animatedModal.show(InfoModal, { message: 'Info' }, { animation: { type: 'fade' } }); // overrides animation
+ * ```
  */
-export function useModal(registrations: ModalRegistration[]): ModalAPI {
-  const { openModal } = useModalContext();
+export function useModal(defaultConfig?: ModalOptions): ConfigurableModalAPI {
+  const { showModal } = useModalContext();
 
-  // Create a lookup map for registered modals
-  const modalMap = useMemo(() => {
-    const map = new Map<string, React.ComponentType<unknown>>();
-    registrations.forEach(reg => {
-      if (!reg.name || !reg.comp) {
-        console.warn('Invalid modal registration:', reg);
-        return;
-      }
+  const configurableAPI = useMemo<ConfigurableModalAPI>(() => ({
+    show: <TResult = unknown, TProps = unknown>(
+      component: ComponentType<TProps>,
+      props?: TProps,
+      options?: ModalOptions
+    ): Promise<TResult> => {
+      // Merge default config with per-call options (per-call takes precedence)
+      const mergedOptions = defaultConfig
+        ? { ...defaultConfig, ...options }
+        : options;
 
-      if (map.has(reg.name)) {
-        console.warn(`Modal "${reg.name}" is already registered and will be overwritten`);
-      }
+      return showModal(component, props, mergedOptions) as Promise<TResult>;
+    },
+  }), [showModal, defaultConfig]);
 
-      map.set(reg.name, reg.comp);
-    });
-    return map;
-  }, [registrations]);
-
-  const open = useCallback(<TResult = unknown, TParams = unknown>(
-    name: string,
-    params?: TParams,
-    options?: ModalOptions
-  ): Promise<TResult> => {
-    const component = modalMap.get(name);
-    if (!component) {
-      return Promise.reject(new Error(`Modal "${name}" is not registered`));
-    }
-
-    return openModal(name, component, params, options) as Promise<TResult>;
-  }, [modalMap, openModal]);
-
-  return { open };
+  return configurableAPI;
 }

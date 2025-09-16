@@ -5,10 +5,10 @@ import { useModalContext } from '../modals';
 
 // Test component that uses the context
 function TestComponent() {
-  const { modals, openModal, closeModal } = useModalContext();
+  const { modals, showModal, closeModal } = useModalContext();
 
   const handleOpenModal = () => {
-    openModal('test', () => React.createElement('div', null, 'Test Modal'), { message: 'Hello' });
+    showModal(() => React.createElement('div', null, 'Test Modal'), { message: 'Hello' });
   };
 
   return (
