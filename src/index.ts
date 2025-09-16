@@ -3,7 +3,6 @@ export { UIKit } from './UIKit';
 export { useModal } from './useModal';
 export { useModalInstance } from './useModalInstance';
 export { useToast } from './useToast';
-export { useToastInstance } from './useToastInstance';
 export { UIKitErrorBoundary, ModalErrorBoundary } from './ErrorBoundary';
 export type {
   ModalRegistration,
