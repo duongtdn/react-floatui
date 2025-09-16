@@ -134,7 +134,7 @@ function ToastItem({ toast, onClose, onAnimationStateChange }: ToastItemProps) {
     if (currentAnimationState === 'visible' || !config?.entry) {
       return {
         opacity: 1,
-        transform: 'translateY(0) scale(1)',
+        transform: getFinalTransform(config?.entry?.type || 'flyin'),
         transition: 'none'
       };
     }
@@ -155,7 +155,7 @@ function ToastItem({ toast, onClose, onAnimationStateChange }: ToastItemProps) {
         // Animate to final position
         return {
           opacity: 1,
-          transform: 'translateY(0) scale(1)',
+          transform: getFinalTransform(config.entry.type || 'flyin'),
           transition: `all ${duration}ms cubic-bezier(0.4, 0, 0.2, 1)`
         };
       }
@@ -174,7 +174,7 @@ function ToastItem({ toast, onClose, onAnimationStateChange }: ToastItemProps) {
 
     return {
       opacity: 1,
-      transform: 'translateY(0) scale(1)'
+      transform: getFinalTransform(config?.entry?.type || 'flyin')
     };
   };
 
@@ -191,6 +191,15 @@ function ToastItem({ toast, onClose, onAnimationStateChange }: ToastItemProps) {
       case 'scale': return 'scale(0)';
       case 'fade': return 'translateY(0)';
       default: return 'translateY(0)';
+    }
+  };
+
+  const getFinalTransform = (type: string): string => {
+    switch (type) {
+      case 'scale': return 'scale(1)';
+      case 'flyin':
+      case 'fade':
+      default: return 'translateY(0) scale(1)';
     }
   };
 
