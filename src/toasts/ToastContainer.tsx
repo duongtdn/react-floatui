@@ -3,7 +3,6 @@ import { createPortal } from 'react-dom';
 import type { ToastInstance, ToastPosition } from './types';
 import { createToastContainerStyles, TOAST_ITEM_STYLES } from './config';
 import { SELECTORS } from '../modals/constants';
-import { ToastAnimationRenderer, mergeWithBaseStyles } from './animationRenderer';
 
 /**
  * Props for ToastContainer component
@@ -68,42 +67,36 @@ interface ToastItemProps {
  */
 function ToastItem({ toast, onClose, onAnimationStateChange }: ToastItemProps) {
   const [currentAnimationState, setCurrentAnimationState] = useState(toast.animationState);
-  const [isInitialized, setIsInitialized] = useState(false);
-  const animationRenderer = useRef<ToastAnimationRenderer>();
+  const [shouldAnimate, setShouldAnimate] = useState(false);
+  const elementRef = useRef<HTMLDivElement>(null);
 
   // Initialize animation system
   useEffect(() => {
     const config = toast.options.animation;
-    animationRenderer.current = new ToastAnimationRenderer(
-      config?.entry,
-      config?.exit
-    );
 
     if (!config?.entry) {
       // No animation, immediately set to visible
       setCurrentAnimationState('visible');
       onAnimationStateChange(toast.id, 'visible');
-      setIsInitialized(true);
       return;
     }
 
-    // Start with entering state
+    // Start animation by applying initial styles, then triggering animation
     setCurrentAnimationState('entering');
     onAnimationStateChange(toast.id, 'entering');
 
-    // Use requestAnimationFrame to ensure initial styles are applied
+    // Use requestAnimationFrame to ensure the element is rendered with initial styles
     requestAnimationFrame(() => {
-      setIsInitialized(true);
+      setShouldAnimate(true);
 
-      // Then transition to visible state after the full animation duration
-      const animationDuration = toast.options.animation?.entry?.duration || 300;
-      const startTimer = setTimeout(() => {
+      // After animation completes, transition to visible
+      const animationDuration = config.entry?.duration || 300;
+      const timer = setTimeout(() => {
         setCurrentAnimationState('visible');
         onAnimationStateChange(toast.id, 'visible');
       }, animationDuration);
 
-      // Cleanup timer if component unmounts
-      return () => clearTimeout(startTimer);
+      return () => clearTimeout(timer);
     });
   }, [toast.id, toast.options.animation, onAnimationStateChange]);
 
@@ -134,14 +127,86 @@ function ToastItem({ toast, onClose, onAnimationStateChange }: ToastItemProps) {
 
   const Component = toast.component;
 
-  // Generate animation styles using the renderer
-  const animationStyles = animationRenderer.current?.getStyles(currentAnimationState, isInitialized) || {};
+  // Generate animation styles directly based on state
+  const getAnimationStyles = (): React.CSSProperties => {
+    const config = toast.options.animation;
+
+    if (currentAnimationState === 'visible' || !config?.entry) {
+      return {
+        opacity: 1,
+        transform: 'translateY(0) scale(1)',
+        transition: 'none'
+      };
+    }
+
+    if (currentAnimationState === 'entering') {
+      const duration = config.entry.duration || 300;
+
+      if (!shouldAnimate) {
+        // Initial state - apply starting position without transition
+        const opacity = config.entry.type === 'fade' ? 0 : 1;
+        const transform = getInitialTransform(config.entry.type || 'flyin', config.entry.direction);
+        return {
+          opacity,
+          transform,
+          transition: 'none'
+        };
+      } else {
+        // Animate to final position
+        return {
+          opacity: 1,
+          transform: 'translateY(0) scale(1)',
+          transition: `all ${duration}ms cubic-bezier(0.4, 0, 0.2, 1)`
+        };
+      }
+    }
+
+    if (currentAnimationState === 'exiting' && config?.exit) {
+      const duration = config.exit.duration || 300;
+      const opacity = config.exit.type === 'scale' ? 1 : 0;
+      const transform = getExitTransform(config.exit.type || 'fade', config.exit.direction);
+      return {
+        opacity,
+        transform,
+        transition: `all ${duration}ms cubic-bezier(0.4, 0, 0.2, 1)`
+      };
+    }
+
+    return {
+      opacity: 1,
+      transform: 'translateY(0) scale(1)'
+    };
+  };
+
+  const getInitialTransform = (type: string, direction?: string): string => {
+    switch (type) {
+      case 'flyin':
+        switch (direction) {
+          case 'top': return 'translateY(-100%)';
+          case 'bottom': return 'translateY(100%)';
+          case 'left': return 'translateX(-100%)';
+          case 'right': return 'translateX(100%)';
+          default: return 'translateY(-100%)';
+        }
+      case 'scale': return 'scale(0)';
+      case 'fade': return 'translateY(0)';
+      default: return 'translateY(0)';
+    }
+  };
+
+  const getExitTransform = (type: string, direction?: string): string => {
+    return getInitialTransform(type, direction);
+  };
 
   // Merge with base styles
-  const itemStyles = mergeWithBaseStyles(TOAST_ITEM_STYLES, animationStyles);
+  const itemStyles = {
+    ...TOAST_ITEM_STYLES,
+    ...getAnimationStyles()
+  };
 
   return (
     <div
+      ref={elementRef}
       style={itemStyles}
       data-testid={`toast-item-${toast.id}`}
       data-animation-state={currentAnimationState}

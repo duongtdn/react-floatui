@@ -8,4 +8,3 @@ export * from './useToastTimers';
 
 // New modular animation system
 export * from './animation';
-export * from './animationRenderer';
