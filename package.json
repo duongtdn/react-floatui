@@ -10,6 +10,7 @@
   "scripts": {
 		"clean": "rm -rf dist",
     "build": "npm run clean && tsc",
+		"prepare": "npm run build",
     "build:watch": "tsc --watch",
     "test": "jest --passWithNoTests",
     "test:watch": "jest --watch --passWithNoTests",
