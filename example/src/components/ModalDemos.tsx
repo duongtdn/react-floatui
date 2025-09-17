@@ -1,5 +1,5 @@
 import React from 'react';
-import { useModal, useModalInstance } from '@duongtdn/react-uikit';
+import { useModal, useModalInstance } from 'react-floatui';
 
 // Dialog Modal Component
 function DialogModal({ message }: { message: string }) {

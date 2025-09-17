@@ -1,6 +1,6 @@
 import React from 'react';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
-import { UIKitProvider } from '../Provider';
+import { FloatUIProvider } from '../Provider';
 import { useModal } from '../useModal';
 import { useModalInstance } from '../useModalInstance';
 
@@ -59,9 +59,9 @@ describe('Modal Effects', () => {
 
   it('applies scroll prevention when preventScroll is true', async () => {
     render(
-      <UIKitProvider>
+      <FloatUIProvider>
         <EffectsTestWrapper />
-      </UIKitProvider>
+      </FloatUIProvider>
     );
 
     // Check initial state
@@ -91,9 +91,9 @@ describe('Modal Effects', () => {
 
   it('does not apply scroll prevention when preventScroll is false', async () => {
     render(
-      <UIKitProvider>
+      <FloatUIProvider>
         <EffectsTestWrapper />
-      </UIKitProvider>
+      </FloatUIProvider>
     );
 
     // Check initial state
@@ -113,9 +113,9 @@ describe('Modal Effects', () => {
   it('applies and removes blur effect correctly', async () => {
     render(
       <div id="root">
-        <UIKitProvider>
+        <FloatUIProvider>
           <EffectsTestWrapper />
-        </UIKitProvider>
+        </FloatUIProvider>
       </div>
     );
 
@@ -148,9 +148,9 @@ describe('Modal Effects', () => {
   it('does not apply blur when blurBackground is 0', async () => {
     render(
       <div id="root">
-        <UIKitProvider>
+        <FloatUIProvider>
           <EffectsTestWrapper />
-        </UIKitProvider>
+        </FloatUIProvider>
       </div>
     );
 
@@ -190,9 +190,9 @@ describe('Modal Effects', () => {
     };
 
     render(
-      <UIKitProvider>
+      <FloatUIProvider>
         <MultiModalWrapper />
-      </UIKitProvider>
+      </FloatUIProvider>
     );
 
     // Open first modal with scroll prevention

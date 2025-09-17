@@ -14,10 +14,10 @@ interface ErrorBoundaryState {
 }
 
 /**
- * Generic error boundary component that can be used throughout the UIKit
+ * Generic error boundary component that can be used throughout the FloatUI
  * Provides default styling for modal contexts but can be customized
  */
-export class UIKitErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
+export class FloatUIErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
   constructor(props: ErrorBoundaryProps) {
     super(props);
     this.state = { hasError: false };
@@ -28,7 +28,7 @@ export class UIKitErrorBoundary extends Component<ErrorBoundaryProps, ErrorBound
   }
 
   componentDidCatch(error: Error, errorInfo: ErrorInfo) {
-    const context = this.props.title || 'UIKit';
+    const context = this.props.title || 'FloatUI';
     console.error(`${context} Error Boundary caught an error:`, error, errorInfo);
     this.props.onError?.(error, errorInfo);
   }
@@ -113,7 +113,7 @@ const defaultErrorStyles = {
  */
 export function ModalErrorBoundary(props: ErrorBoundaryProps) {
   return (
-    <UIKitErrorBoundary
+    <FloatUIErrorBoundary
       {...props}
       title="Modal Error"
       description="Something went wrong while rendering this modal."

@@ -1,6 +1,6 @@
 import React from 'react';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
-import { UIKitProvider } from '../Provider';
+import { FloatUIProvider } from '../Provider';
 import { useModal } from '../useModal';
 import { useModalInstance } from '../useModalInstance';
 
@@ -103,9 +103,9 @@ describe('useModalInstance', () => {
 
   it('throws error when used inside provider but outside modal context', () => {
     render(
-      <UIKitProvider>
+      <FloatUIProvider>
         <ComponentOutsideModalButInsideProvider />
-      </UIKitProvider>
+      </FloatUIProvider>
     );
 
     expect(screen.getByTestId('modal-error')).toHaveTextContent(
@@ -115,9 +115,9 @@ describe('useModalInstance', () => {
 
   it('provides modal context inside modal component', async () => {
     render(
-      <UIKitProvider>
+      <FloatUIProvider>
         <TestWrapper />
-      </UIKitProvider>
+      </FloatUIProvider>
     );
 
     fireEvent.click(screen.getByText('Open Test Modal'));
@@ -132,9 +132,9 @@ describe('useModalInstance', () => {
 
   it('resolves modal with value', async () => {
     render(
-      <UIKitProvider>
+      <FloatUIProvider>
         <TestWrapper />
-      </UIKitProvider>
+      </FloatUIProvider>
     );
 
     fireEvent.click(screen.getByText('Open Test Modal'));
@@ -153,9 +153,9 @@ describe('useModalInstance', () => {
 
   it('rejects modal with value', async () => {
     render(
-      <UIKitProvider>
+      <FloatUIProvider>
         <TestWrapper />
-      </UIKitProvider>
+      </FloatUIProvider>
     );
 
     fireEvent.click(screen.getByText('Open Test Modal'));
@@ -174,9 +174,9 @@ describe('useModalInstance', () => {
 
   it('resolves modal without value', async () => {
     render(
-      <UIKitProvider>
+      <FloatUIProvider>
         <TestWrapper />
-      </UIKitProvider>
+      </FloatUIProvider>
     );
 
     fireEvent.click(screen.getByText('Open Test Modal'));
@@ -195,9 +195,9 @@ describe('useModalInstance', () => {
 
   it('rejects modal without value', async () => {
     render(
-      <UIKitProvider>
+      <FloatUIProvider>
         <TestWrapper />
-      </UIKitProvider>
+      </FloatUIProvider>
     );
 
     fireEvent.click(screen.getByText('Open Test Modal'));
@@ -216,9 +216,9 @@ describe('useModalInstance', () => {
 
   it('handles complex resolve values', async () => {
     render(
-      <UIKitProvider>
+      <FloatUIProvider>
         <TestWrapper />
-      </UIKitProvider>
+      </FloatUIProvider>
     );
 
     fireEvent.click(screen.getByText('Open Value Test Modal'));
@@ -239,9 +239,9 @@ describe('useModalInstance', () => {
 
   it('handles error objects in rejection', async () => {
     render(
-      <UIKitProvider>
+      <FloatUIProvider>
         <TestWrapper />
-      </UIKitProvider>
+      </FloatUIProvider>
     );
 
     fireEvent.click(screen.getByText('Open Value Test Modal'));

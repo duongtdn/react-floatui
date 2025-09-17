@@ -1,4 +1,4 @@
-import { UIKit } from '@duongtdn/react-uikit';
+import { FloatUI } from 'react-floatui';
 import { Tabs } from './components/Tabs';
 import { ModalDemos } from './components/ModalDemos';
 import { ToastDemos } from './components/ToastDemos';
@@ -46,9 +46,9 @@ function AppContent() {
 
 function App() {
   return (
-    <UIKit.Provider>
+    <FloatUI.Provider>
       <AppContent />
-    </UIKit.Provider>
+    </FloatUI.Provider>
   );
 }
 

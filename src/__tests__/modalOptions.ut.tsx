@@ -1,6 +1,6 @@
 import React from 'react';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
-import { UIKitProvider } from '../Provider';
+import { FloatUIProvider } from '../Provider';
 import { useModal } from '../useModal';
 import { useModalInstance } from '../useModalInstance';
 
@@ -98,9 +98,9 @@ describe('Modal Options', () => {
 
   it('applies default options when none specified', async () => {
     render(
-      <UIKitProvider>
+      <FloatUIProvider>
         <TestWrapper />
-      </UIKitProvider>
+      </FloatUIProvider>
     );
 
     fireEvent.click(screen.getByTestId('open-default'));
@@ -119,9 +119,9 @@ describe('Modal Options', () => {
     expect(screen.getByTestId('result')).toHaveTextContent('');
   });  it('respects closeOnEsc: false option', async () => {
     render(
-      <UIKitProvider>
+      <FloatUIProvider>
         <TestWrapper />
-      </UIKitProvider>
+      </FloatUIProvider>
     );
 
     fireEvent.click(screen.getByTestId('open-no-esc'));
@@ -142,9 +142,9 @@ describe('Modal Options', () => {
 
   it('respects closeOnClickOutside: false option', async () => {
     render(
-      <UIKitProvider>
+      <FloatUIProvider>
         <TestWrapper />
-      </UIKitProvider>
+      </FloatUIProvider>
     );
 
     fireEvent.click(screen.getByTestId('open-no-outside-click'));
@@ -171,9 +171,9 @@ describe('Modal Options', () => {
 
   it('does not close on outside click by default', async () => {
     render(
-      <UIKitProvider>
+      <FloatUIProvider>
         <TestWrapper />
-      </UIKitProvider>
+      </FloatUIProvider>
     );
 
     fireEvent.click(screen.getByTestId('open-default'));
@@ -198,9 +198,9 @@ describe('Modal Options', () => {
     expect(screen.getByTestId('result')).toHaveTextContent('');
   });  it('renders without overlay when overlay: false', async () => {
     render(
-      <UIKitProvider>
+      <FloatUIProvider>
         <TestWrapper />
-      </UIKitProvider>
+      </FloatUIProvider>
     );
 
     fireEvent.click(screen.getByTestId('open-no-overlay'));
@@ -216,9 +216,9 @@ describe('Modal Options', () => {
 
   it('allows modal to be closed via button', async () => {
     render(
-      <UIKitProvider>
+      <FloatUIProvider>
         <TestWrapper />
-      </UIKitProvider>
+      </FloatUIProvider>
     );
 
     fireEvent.click(screen.getByTestId('open-default'));
@@ -236,9 +236,9 @@ describe('Modal Options', () => {
 
   it('prevents event propagation on modal content click', async () => {
     render(
-      <UIKitProvider>
+      <FloatUIProvider>
         <TestWrapper />
-      </UIKitProvider>
+      </FloatUIProvider>
     );
 
     fireEvent.click(screen.getByTestId('open-default'));
@@ -282,9 +282,9 @@ describe('Modal Options', () => {
     };
 
     render(
-      <UIKitProvider>
+      <FloatUIProvider>
         <TestWrapperWithEsc />
-      </UIKitProvider>
+      </FloatUIProvider>
     );
 
     fireEvent.click(screen.getByTestId('open-with-esc'));
@@ -325,9 +325,9 @@ describe('Modal Options', () => {
     };
 
     render(
-      <UIKitProvider>
+      <FloatUIProvider>
         <TestWrapperWithOutsideClick />
-      </UIKitProvider>
+      </FloatUIProvider>
     );
 
     fireEvent.click(screen.getByTestId('open-with-outside-click'));

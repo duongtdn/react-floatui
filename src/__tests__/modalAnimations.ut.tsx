@@ -1,7 +1,7 @@
 import React from 'react';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import '@testing-library/jest-dom';
-import { UIKitProvider } from '../Provider';
+import { FloatUIProvider } from '../Provider';
 import { useModal } from '../useModal';
 import { useModalInstance } from '../useModalInstance';
 import {
@@ -268,9 +268,9 @@ describe('Modal Animations', () => {
   describe('Modal Animation Integration', () => {
     it('opens modal with fade animation and injects keyframes', async () => {
       render(
-        <UIKitProvider>
+        <FloatUIProvider>
           <AnimationTestWrapper />
-        </UIKitProvider>
+        </FloatUIProvider>
       );
 
       fireEvent.click(screen.getByTestId('open-fade'));
@@ -292,9 +292,9 @@ describe('Modal Animations', () => {
 
     it('opens modal with float up animation', async () => {
       render(
-        <UIKitProvider>
+        <FloatUIProvider>
           <AnimationTestWrapper />
-        </UIKitProvider>
+        </FloatUIProvider>
       );
 
       fireEvent.click(screen.getByTestId('open-float-up'));
@@ -311,9 +311,9 @@ describe('Modal Animations', () => {
 
     it('opens modal with float down animation', async () => {
       render(
-        <UIKitProvider>
+        <FloatUIProvider>
           <AnimationTestWrapper />
-        </UIKitProvider>
+        </FloatUIProvider>
       );
 
       fireEvent.click(screen.getByTestId('open-float-down'));
@@ -330,9 +330,9 @@ describe('Modal Animations', () => {
 
     it('opens modal with scale animation', async () => {
       render(
-        <UIKitProvider>
+        <FloatUIProvider>
           <AnimationTestWrapper />
-        </UIKitProvider>
+        </FloatUIProvider>
       );
 
       fireEvent.click(screen.getByTestId('open-scale'));
@@ -349,9 +349,9 @@ describe('Modal Animations', () => {
 
     it('handles modal close with exit animation timing', async () => {
       render(
-        <UIKitProvider>
+        <FloatUIProvider>
           <AnimationTestWrapper />
-        </UIKitProvider>
+        </FloatUIProvider>
       );
 
       fireEvent.click(screen.getByTestId('open-fade'));
@@ -383,9 +383,9 @@ describe('Modal Animations', () => {
       };
 
       render(
-        <UIKitProvider>
+        <FloatUIProvider>
           <DefaultAnimationWrapper />
-        </UIKitProvider>
+        </FloatUIProvider>
       );
 
       fireEvent.click(screen.getByTestId('open-default'));
@@ -448,9 +448,9 @@ describe('Modal Animations', () => {
       };
 
       render(
-        <UIKitProvider>
+        <FloatUIProvider>
           <MultiAnimationWrapper />
-        </UIKitProvider>
+        </FloatUIProvider>
       );
 
       // Open first modal with fade

@@ -1,4 +1,4 @@
-import { useToast } from '@duongtdn/react-uikit';
+import { useToast } from 'react-floatui';
 import { useToastAnimationDemos } from './ToastAnimationDemos';
 
 // Toast Components

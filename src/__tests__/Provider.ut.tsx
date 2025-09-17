@@ -1,6 +1,6 @@
 import React from 'react';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
-import { UIKitProvider } from '../Provider';
+import { FloatUIProvider } from '../Provider';
 import { useModalContext } from '../modals';
 
 // Test component that uses the context
@@ -38,9 +38,9 @@ function TestComponentOutsideProvider() {
 describe('UIKitProvider', () => {
   it('provides context to child components', () => {
     render(
-      <UIKitProvider>
+      <FloatUIProvider>
         <TestComponent />
-      </UIKitProvider>
+      </FloatUIProvider>
     );
 
     expect(screen.getByTestId('modal-count')).toHaveTextContent('0');
@@ -57,9 +57,9 @@ describe('UIKitProvider', () => {
 
   it('opens modal when openModal is called', async () => {
     render(
-      <UIKitProvider>
+      <FloatUIProvider>
         <TestComponent />
-      </UIKitProvider>
+      </FloatUIProvider>
     );
 
     expect(screen.getByTestId('modal-count')).toHaveTextContent('0');
@@ -73,9 +73,9 @@ describe('UIKitProvider', () => {
 
   it('closes modal when closeModal is called', async () => {
     render(
-      <UIKitProvider>
+      <FloatUIProvider>
         <TestComponent />
-      </UIKitProvider>
+      </FloatUIProvider>
     );
 
     // Open modal
@@ -95,9 +95,9 @@ describe('UIKitProvider', () => {
 
   it('generates unique modal IDs', async () => {
     render(
-      <UIKitProvider>
+      <FloatUIProvider>
         <TestComponent />
-      </UIKitProvider>
+      </FloatUIProvider>
     );
 
     // Open multiple modals

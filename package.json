@@ -1,7 +1,7 @@
 {
-  "name": "@duongtdn/react-uikit",
+  "name": "react-floatui",
   "version": "0.1.0",
-  "description": "UI Kit for React Web Application",
+  "description": "Floating UI kit for elements like modals, toasts for React Web Application",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "files": [
@@ -20,14 +20,14 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/duongtdn/react-uikit.git"
+    "url": "git+https://github.com/duongtdn/react-floatui.git"
   },
   "author": "Duong Nguyen (duongtdn)",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/duongtdn/react-uikit/issues"
+    "url": "https://github.com/duongtdn/react-floatui/issues"
   },
-  "homepage": "https://github.com/duongtdn/react-uikit#readme",
+  "homepage": "https://github.com/duongtdn/react-floatui#readme",
   "devDependencies": {
     "@testing-library/jest-dom": "^6.8.0",
     "@testing-library/react": "^16.3.0",

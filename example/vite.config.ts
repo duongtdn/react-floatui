@@ -7,7 +7,7 @@ export default defineConfig({
   plugins: [react()],
   resolve: {
     alias: {
-      '@duongtdn/react-uikit': path.resolve(__dirname, '../src')
+      'react-floatui': path.resolve(__dirname, '../src')
     }
   },
   server: {

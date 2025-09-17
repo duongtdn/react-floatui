@@ -1,4 +1,4 @@
-# react-uikit
+# react-floatui
 
 A flexible UI Kit for React applications, providing modal dialogs and toast notifications with rich animations and customization options.
 
@@ -23,24 +23,24 @@ A flexible UI Kit for React applications, providing modal dialogs and toast noti
 ## Installation
 
 ```bash
-npm install @duongtdn/react-uikit
+npm install react-floatui
 ```
 
 ## Quick Start
 
 ### 1. Setup Provider
 
-Wrap your app with the UIKit Provider:
+Wrap your app with the FloatUI Provider:
 
 ```tsx
 import React from 'react';
-import { UIKit } from '@duongtdn/react-uikit';
+import { FloatUI } from 'react-floatui';
 
 function App() {
   return (
-    <UIKit.Provider>
+    <FloatUI.Provider>
       {/* Your app content */}
-    </UIKit.Provider>
+    </FloatUI.Provider>
   );
 }
 ```
@@ -51,7 +51,7 @@ The modal API allows you to show modals directly without registration, similar t
 
 ```tsx
 import React from 'react';
-import { useModal, useModalInstance } from '@duongtdn/react-uikit';
+import { useModal, useModalInstance } from 'react-floatui';
 
 // Define your modal component
 function ConfirmModal({ message }: { message: string }) {
@@ -126,7 +126,7 @@ function MyComponent() {
 
 ```tsx
 import React from 'react';
-import { useToast } from '@duongtdn/react-uikit';
+import { useToast } from 'react-floatui';
 
 // Define your toast component
 function SuccessToast({ message, onClose, closable }) {
@@ -338,7 +338,7 @@ toast.closeAll();
 The library provides error boundaries for robust error handling:
 
 ```tsx
-import { UIKit } from '@duongtdn/react-uikit';
+import { UIKit } from 'react-floatui';
 
 // Wrap specific sections
 <UIKit.ModalErrorBoundary>
@@ -401,5 +401,5 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 
 ## Repository
 
-- **GitHub**: [https://github.com/duongtdn/react-uikit](https://github.com/duongtdn/react-uikit)
-- **Issues**: [https://github.com/duongtdn/react-uikit/issues](https://github.com/duongtdn/react-uikit/issues)
+- **GitHub**: [https://github.com/duongtdn/react-floatui](https://github.com/duongtdn/react-floatui)
+- **Issues**: [https://github.com/duongtdn/react-floatui/issues](https://github.com/duongtdn/react-floatui/issues)

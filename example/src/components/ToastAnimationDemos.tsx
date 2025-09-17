@@ -1,4 +1,4 @@
-import { useToast } from '@duongtdn/react-uikit';
+import { useToast } from 'react-floatui';
 
 // Enhanced toast components for animation demos
 export function AnimatedSuccessToast({ message, onClose, closable }: {

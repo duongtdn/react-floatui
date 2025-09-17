@@ -1,7 +1,7 @@
 import React from 'react';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import '@testing-library/jest-dom';
-import { UIKitProvider } from '../Provider';
+import { FloatUIProvider } from '../Provider';
 import { useModal } from '../useModal';
 import { useModalInstance } from '../useModalInstance';
 
@@ -147,9 +147,9 @@ describe('useModal Hook', () => {
   describe('Basic modal functionality', () => {
     it('should show modal without default options', async () => {
       render(
-        <UIKitProvider>
+        <FloatUIProvider>
           <BasicModalComponent />
-        </UIKitProvider>
+        </FloatUIProvider>
       );
 
       fireEvent.click(screen.getByTestId('new-api-show'));
@@ -169,9 +169,9 @@ describe('useModal Hook', () => {
   describe('Default configuration', () => {
     it('should apply default options', async () => {
       render(
-        <UIKitProvider>
+        <FloatUIProvider>
           <ModalWithDefaultsComponent />
-        </UIKitProvider>
+        </FloatUIProvider>
       );
 
       fireEvent.click(screen.getByTestId('defaults-show'));
@@ -195,9 +195,9 @@ describe('useModal Hook', () => {
 
     it('should allow overriding defaults', async () => {
       render(
-        <UIKitProvider>
+        <FloatUIProvider>
           <ModalWithDefaultsComponent />
-        </UIKitProvider>
+        </FloatUIProvider>
       );
 
       fireEvent.click(screen.getByTestId('defaults-override'));
@@ -218,9 +218,9 @@ describe('useModal Hook', () => {
   describe('Instance isolation', () => {
     it('should maintain separate configurations across multiple instances', async () => {
       render(
-        <UIKitProvider>
+        <FloatUIProvider>
           <MultipleInstancesComponent />
-        </UIKitProvider>
+        </FloatUIProvider>
       );
 
       // Test that all three different modal instances work independently

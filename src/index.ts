@@ -1,9 +1,9 @@
-// React UIKit - Main Entry Point
-export { UIKit } from './UIKit';
+// React FloatUI - Main Entry Point
+export { FloatUI } from './FloatKit';
 export { useModal } from './useModal';
 export { useModalInstance } from './useModalInstance';
 export { useToast } from './useToast';
-export { UIKitErrorBoundary, ModalErrorBoundary } from './ErrorBoundary';
+export { FloatUIErrorBoundary, ModalErrorBoundary } from './ErrorBoundary';
 export type {
   ModalHandle,
   ConfigurableModalAPI,

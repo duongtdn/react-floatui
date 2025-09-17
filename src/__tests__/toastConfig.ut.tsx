@@ -1,11 +1,12 @@
 import { mergeToastOptions, createToastContainerStyles } from '../toasts/config';
 import type { ToastOptions } from '../toasts/types';
+import { FloatUIProvider } from '../Provider';
 
 describe('Toast Config', () => {
   describe('mergeToastOptions', () => {
     it('should return defaults when no options provided', () => {
       const result = mergeToastOptions();
-      
+
       expect(result).toEqual({
         position: 'topcenter',
         duration: 5000,
@@ -52,7 +53,7 @@ describe('Toast Config', () => {
   describe('createToastContainerStyles', () => {
     it('should create styles for center position', () => {
       const styles = createToastContainerStyles('center');
-      
+
       expect(styles.position).toBe('fixed');
       expect(styles.top).toBe('50%');
       expect(styles.left).toBe('50%');
@@ -61,7 +62,7 @@ describe('Toast Config', () => {
 
     it('should create styles for topcenter position', () => {
       const styles = createToastContainerStyles('topcenter');
-      
+
       expect(styles.position).toBe('fixed');
       expect(styles.top).toBe('20px');
       expect(styles.left).toBe('50%');
@@ -70,7 +71,7 @@ describe('Toast Config', () => {
 
     it('should create styles for bottomright position', () => {
       const styles = createToastContainerStyles('bottomright');
-      
+
       expect(styles.position).toBe('fixed');
       expect(styles.bottom).toBe('20px');
       expect(styles.right).toBe('20px');
@@ -78,3 +79,7 @@ describe('Toast Config', () => {
     });
   });
 });
+
+<FloatUIProvider>
+  <div>Test Content</div>
+</FloatUIProvider>
